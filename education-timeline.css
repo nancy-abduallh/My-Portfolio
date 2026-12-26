@@ -1,0 +1,610 @@
+/* ══════════════════════════════════════════════════════════════
+   education-timeline.css — Education & Certificates Matching
+   Work Experience's Exact Cinematic Dual-Column Timeline & Motion
+   · Same smoked-burgundy blueprint grid stage (Dark) & crisp Light
+   · Center scroll-drawn plasma-tipped spine on desktop (≥960px)
+   · Clean left/RTL-right vertical plasma spine on mobile (≤959px)
+   · Alternating cards, connector hairline bridges, glowing dots,
+     chapter numbers (01..07), pulsing green dot on active degree,
+     milestone divider pill for Certificates, & dot-lit ignition!
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1. MATCH EXPERIENCE BLUEPRINT BACKGROUND STAGE ─────────── */
+[data-theme="dark"] #education {
+  background:
+    radial-gradient(58% 42% at 50% 10%, rgba(247, 59, 32, 0.22) 0%, transparent 66%),
+    radial-gradient(48% 48% at 8% 72%, rgba(255, 130, 68, 0.13) 0%, transparent 65%),
+    radial-gradient(42% 40% at 92% 60%, rgba(247, 59, 32, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #110405 0%, #190505 50%, #0f0404 100%) !important;
+}
+
+[data-theme="dark"] #education::before {
+  opacity: 0.65 !important;
+  background-image:
+    linear-gradient(90deg, rgba(255, 118, 92, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 118, 92, 0.06) 1px, transparent 1px) !important;
+  background-size: 96px 96px !important;
+}
+
+[data-theme="light"] #education {
+  background:
+    radial-gradient(52% 44% at 15% 18%, rgba(247, 59, 32, 0.06) 0%, transparent 62%),
+    radial-gradient(46% 42% at 88% 78%, rgba(255, 148, 72, 0.05) 0%, transparent 64%),
+    linear-gradient(180deg, #fffaf8 0%, #ffffff 55%, #fff7f4 100%) !important;
+}
+
+/* ── 2. UNIFIED TIMELINE SPINE & PLASMA-TIPPED BEAM ────────── */
+#education .edu-timeline {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.2rem 0 1.8rem;
+}
+
+/* Base rail line */
+#education .edu-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: linear-gradient(180deg, rgba(247, 59, 32, 0.35), rgba(255, 255, 255, 0.12) 85%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] #education .edu-timeline::before {
+  background: linear-gradient(180deg, rgba(247, 59, 32, 0.32), rgba(54, 8, 2, 0.09) 85%, transparent);
+}
+
+/* Scroll-drawn glowing beam + molten-gold plasma tip (exact Experience match!) */
+#education .edu-tl-progress-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -1.25px;
+  width: 2.5px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(180deg, #f73b20 0%, #ff8b4a 68%, #ffd166 100%);
+  box-shadow: 0 0 14px rgba(247, 59, 32, 0.72);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+#education .edu-tl-progress-bar::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: #fff4d6;
+  box-shadow:
+    0 0 14px 4px rgba(255, 138, 66, 0.95),
+    0 0 28px 8px rgba(247, 59, 32, 0.65);
+  pointer-events: none;
+}
+
+/* ── 3. CERTIFICATES MILESTONE DIVIDER PILL ────────────────── */
+#education .edu-milestone-sep {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  margin: 0.4rem 0 2.3rem;
+}
+
+#education .edu-milestone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.36rem 1.05rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #250806 0%, #140403 100%);
+  border: 1px solid rgba(247, 59, 32, 0.48);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 22px rgba(247, 59, 32, 0.22);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffe8de;
+}
+
+[lang="ar"] #education .edu-milestone-pill {
+  font-family: 'Cairo', sans-serif;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+[data-theme="light"] #education .edu-milestone-pill {
+  background: #ffffff;
+  color: #c82d14;
+  border-color: rgba(247, 59, 32, 0.35);
+  box-shadow: 0 10px 26px rgba(54, 8, 2, 0.08);
+}
+
+#education .edu-milestone-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #f73b20;
+  box-shadow: 0 0 10px #f73b20;
+  animation: cfPulseDot 1.6s ease-in-out infinite;
+}
+
+/* ── 4. TIMELINE CARDS (EDUCATION + CERTIFICATES) ──────────── */
+#education .edu-tl-item {
+  position: relative !important;
+  z-index: 2;
+  border-radius: 22px !important;
+  padding: 1.55rem 1.7rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-inline-start: 3px solid transparent !important;
+  background: linear-gradient(165deg, rgba(42, 12, 8, 0.88) 0%, rgba(22, 6, 4, 0.94) 100%) !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  overflow: visible !important;
+  text-align: start !important;
+  align-items: flex-start !important;
+  max-width: none !important;
+  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0;
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.38s ease,
+    box-shadow 0.4s ease !important;
+}
+
+[data-theme="light"] #education .edu-tl-item {
+  background: #ffffff !important;
+  border-color: rgba(54, 8, 2, 0.10) !important;
+  border-inline-start: 3px solid rgba(247, 59, 32, 0.14) !important;
+  box-shadow: 0 12px 34px rgba(54, 8, 2, 0.06) !important;
+}
+
+/* Strip mobile.css centered ::after top line so connector bridge works cleanly */
+#education .edu-tl-item.edu-card::after {
+  content: none !important;
+}
+
+/* Ignited dot-lit border (EXACT Work Experience effect!) */
+#education .edu-tl-item.dot-lit {
+  border-color: rgba(247, 59, 32, 0.46) !important;
+  border-inline-start-color: rgba(247, 59, 32, 0.82) !important;
+}
+
+#education .edu-tl-item:hover {
+  border-color: rgba(247, 59, 32, 0.56) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56), 0 0 28px rgba(247, 59, 32, 0.18) !important;
+}
+
+[data-theme="light"] #education .edu-tl-item:hover {
+  box-shadow: 0 18px 44px rgba(247, 59, 32, 0.12) !important;
+}
+
+/* Remove conflicting cert-item horizontal row layout & shimmer pseudo */
+#education .cert-item.edu-tl-item::after {
+  content: '' !important;
+}
+
+/* Node Dot on Spine */
+#education .edu-tl-dot {
+  position: absolute;
+  top: 30px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #1a0504;
+  border: 2.5px solid rgba(247, 59, 32, 0.48);
+  box-shadow: 0 0 0 4px rgba(247, 59, 32, 0.12);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+
+[data-theme="light"] #education .edu-tl-dot {
+  background: #ffffff;
+}
+
+#education .edu-tl-item.dot-lit .edu-tl-dot {
+  background: #f73b20;
+  border-color: #ffe6b8;
+  transform: scale(1.18);
+  box-shadow:
+    0 0 0 5px rgba(247, 59, 32, 0.22),
+    0 0 18px rgba(247, 59, 32, 0.85),
+    0 0 32px rgba(255, 198, 102, 0.45);
+}
+
+/* Subtle Chapter Index Number (01..07) */
+#education .edu-num-tag {
+  position: absolute;
+  top: 1.05rem;
+  inset-inline-end: 1.3rem;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(255, 130, 96, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-theme="light"] #education .edu-num-tag {
+  color: rgba(247, 59, 32, 0.13);
+}
+
+/* Shimmering Period / Category Pill (exact match to #experience .tl-period!) */
+#education .edu-year,
+#education .cert-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  padding: 0.28rem 0.82rem !important;
+  border-radius: 9999px !important;
+  background: rgba(247, 59, 32, 0.14) !important;
+  border: 1px solid rgba(247, 59, 32, 0.35) !important;
+  color: #ff9d8f !important;
+  margin-bottom: 0.78rem !important;
+  width: auto !important;
+}
+
+[data-theme="light"] #education .edu-year,
+[data-theme="light"] #education .cert-period {
+  background: rgba(247, 59, 32, 0.08) !important;
+  border-color: rgba(247, 59, 32, 0.24) !important;
+  color: #d62810 !important;
+}
+
+#education .edu-tl-item.dot-lit .edu-year,
+#education .edu-tl-item.dot-lit .cert-period {
+  box-shadow: 0 0 18px rgba(247, 59, 32, 0.18);
+}
+
+/* Live pulsing green indicator on active degree (`Present`) */
+#education .edu-tl-item.is-current .edu-year::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #35e58f;
+  box-shadow: 0 0 10px #35e58f;
+  animation: cfPulseDot 1.6s ease-in-out infinite;
+}
+
+/* Typography & Metadata inside Education + Certificate cards */
+#education .edu-degree,
+#education .cert-name {
+  font-size: 1.18rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #ffffff !important;
+  padding-inline-end: 2.6rem;
+  margin-bottom: 0.45rem !important;
+  text-align: start !important;
+}
+
+[data-theme="light"] #education .edu-degree,
+[data-theme="light"] #education .cert-name {
+  color: #2b0903 !important;
+}
+
+#education .edu-school {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 0.5rem;
+  font-size: 0.88rem !important;
+  color: rgba(255, 224, 212, 0.82) !important;
+  padding-bottom: 0.72rem;
+  margin-bottom: 0.78rem !important;
+  width: 100%;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="light"] #education .edu-school {
+  color: #6b382e !important;
+  border-bottom-color: rgba(54, 8, 2, 0.12);
+}
+
+#education .edu-school i {
+  color: #f73b20 !important;
+}
+
+#education .edu-grades {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+  gap: 0.5rem !important;
+  width: 100%;
+}
+
+#education .edu-grade {
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  padding: 0.34rem 0.78rem !important;
+  border-radius: 9999px !important;
+  background: rgba(247, 59, 32, 0.14) !important;
+  border: 1px solid rgba(255, 138, 96, 0.32) !important;
+  color: #ffe8de !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+[data-theme="light"] #education .edu-grade {
+  background: rgba(247, 59, 32, 0.08) !important;
+  border-color: rgba(247, 59, 32, 0.22) !important;
+  color: #b42410 !important;
+}
+
+#education .edu-extra {
+  font-size: 0.9rem !important;
+  line-height: 1.65 !important;
+  color: rgba(255, 228, 218, 0.78) !important;
+  margin: 0 !important;
+  text-align: start !important;
+}
+
+[data-theme="light"] #education .edu-extra {
+  color: #54281f !important;
+}
+
+/* Certificate Card Internal Layout (mirrors Experience Role + Company row!) */
+#education .cert-head-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+#education .cert-item.edu-tl-item .cert-icon {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(247, 59, 32, 0.24), rgba(255, 148, 72, 0.12)) !important;
+  border: 1px solid rgba(247, 59, 32, 0.42) !important;
+  color: #ff9a76 !important;
+  font-size: 1.05rem !important;
+  flex-shrink: 0;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+#education .cert-item.edu-tl-item:hover .cert-icon {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 0 20px rgba(247, 59, 32, 0.4);
+}
+
+#education .cert-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  width: 100%;
+}
+
+#education .cert-issuer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.84rem !important;
+  color: rgba(255, 224, 212, 0.78) !important;
+  margin-top: 0.12rem;
+}
+
+[data-theme="light"] #education .cert-issuer {
+  color: #6b382e !important;
+}
+
+#education .cert-issuer::before {
+  content: '\f19c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 0.72rem;
+  color: #f73b20;
+}
+
+/* ── 5. DESKTOP DUAL-COLUMN ALTERNATING TIMELINE (≥960px) ──── */
+@media (min-width: 960px) {
+  #education .edu-tl-item {
+    width: calc(50% - 44px) !important;
+    margin-bottom: 2.1rem !important;
+  }
+
+  #education .edu-tl-item.edu-left {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+  }
+
+  #education .edu-tl-item.edu-right {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    margin-top: -2.4rem !important;
+  }
+
+  #education .edu-tl-item.edu-first {
+    margin-top: 0 !important;
+  }
+
+  [dir="rtl"] #education .edu-tl-item.edu-left {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+  }
+  [dir="rtl"] #education .edu-tl-item.edu-right {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+  }
+
+  /* Connector hairline bridge from card to center spine */
+  #education .edu-tl-item::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 37px !important;
+    width: 30px !important;
+    height: 1.5px !important;
+    border-radius: 0 !important;
+    background: linear-gradient(90deg, rgba(247, 59, 32, 0.55), rgba(247, 59, 32, 0.15)) !important;
+    pointer-events: none;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  #education .edu-tl-item.edu-left::after {
+    right: -32px !important;
+    left: auto !important;
+  }
+  #education .edu-tl-item.edu-right::after {
+    left: -32px !important;
+    right: auto !important;
+    background: linear-gradient(270deg, rgba(247, 59, 32, 0.55), rgba(247, 59, 32, 0.15)) !important;
+  }
+  [dir="rtl"] #education .edu-tl-item.edu-left::after {
+    left: -32px !important;
+    right: auto !important;
+  }
+  [dir="rtl"] #education .edu-tl-item.edu-right::after {
+    right: -32px !important;
+    left: auto !important;
+  }
+
+  /* Center spine dots */
+  #education .edu-tl-item.edu-left .edu-tl-dot {
+    right: -52px;
+    left: auto;
+  }
+  #education .edu-tl-item.edu-right .edu-tl-dot {
+    left: -52px;
+    right: auto;
+  }
+  [dir="rtl"] #education .edu-tl-item.edu-left .edu-tl-dot {
+    left: -52px;
+    right: auto;
+  }
+  [dir="rtl"] #education .edu-tl-item.edu-right .edu-tl-dot {
+    right: -52px;
+    left: auto;
+  }
+}
+
+/* ── 6. MOBILE VERTICAL TIMELINE (≤959px, Mirrors Experience!) ─ */
+@media (max-width: 959px) {
+  #education .edu-timeline {
+    padding: 0.6rem 0 1.4rem;
+    padding-inline-start: 28px;
+  }
+
+  #education .edu-timeline::before {
+    left: 10px;
+    right: auto;
+    transform: none;
+  }
+
+  #education .edu-tl-progress-bar {
+    left: 10px;
+    right: auto;
+    margin-left: -0.25px;
+  }
+
+  [dir="rtl"] #education .edu-timeline::before,
+  [dir="rtl"] #education .edu-tl-progress-bar {
+    left: auto;
+    right: 10px;
+  }
+
+  #education .edu-milestone-sep {
+    justify-content: flex-start;
+    margin: 0.6rem 0 1.25rem;
+  }
+
+  #education .edu-tl-item {
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto 1.2rem 0 !important;
+    padding: 1.25rem 1.15rem !important;
+    border-radius: 18px !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  [dir="rtl"] #education .edu-tl-item {
+    margin: 0 0 1.2rem auto !important;
+  }
+
+  #education .edu-tl-item:active {
+    transform: scale(0.985) !important;
+  }
+
+  /* Connector hairline on mobile */
+  #education .edu-tl-item::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 30px !important;
+    inset-inline-start: -18px !important;
+    left: auto;
+    right: auto;
+    width: 16px !important;
+    height: 1.5px !important;
+    background: linear-gradient(90deg, rgba(247, 59, 32, 0.55), rgba(247, 59, 32, 0.15)) !important;
+    pointer-events: none;
+  }
+
+  #education .edu-tl-dot {
+    top: 23px;
+    inset-inline-start: -26px;
+    left: auto;
+    right: auto;
+    width: 13px;
+    height: 13px;
+  }
+
+  #education .edu-num-tag {
+    font-size: 1.55rem;
+    top: 0.9rem;
+    inset-inline-end: 0.95rem;
+  }
+
+  #education .edu-degree,
+  #education .cert-name {
+    font-size: 1.04rem !important;
+    padding-inline-end: 2.2rem;
+  }
+
+  #education .cert-item.edu-tl-item .cert-icon {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.92rem !important;
+  }
+}
+
+/* Remove old mobile.css wrapper card spacing since cards live inside .edu-timeline */
+#education .edu-grid,
+#education .cert-list {
+  display: contents;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #education .edu-tl-item.is-current .edu-year::before,
+  #education .edu-milestone-dot {
+    animation: none !important;
+  }
+}
