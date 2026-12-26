@@ -517,14 +517,20 @@ function rebuildSelects(lang) {
   const bottomNav = document.getElementById('jetonBottomNav');
   const quickChat = document.getElementById('jetonQuickChat');
 
+  let scrollTick = false;
   window.addEventListener('scroll', () => {
-    const sy = window.scrollY;
-    if (nav) nav.classList.toggle('scrolled', sy > 60);
-    const show = sy > 500;
-    if (backTop) backTop.classList.toggle('show', show);
-    if (waBtn) waBtn.classList.toggle('show', show);
-    if (bottomNav) bottomNav.classList.toggle('show', sy > 360);
-    if (quickChat) quickChat.classList.toggle('show', sy > 360);
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => {
+      scrollTick = false;
+      const sy = window.scrollY;
+      if (nav) nav.classList.toggle('scrolled', sy > 60);
+      const show = sy > 500;
+      if (backTop) backTop.classList.toggle('show', show);
+      if (waBtn) waBtn.classList.toggle('show', show);
+      if (bottomNav) bottomNav.classList.toggle('show', sy > 360);
+      if (quickChat) quickChat.classList.toggle('show', sy > 360);
+    });
   }, { passive: true });
 })();
 

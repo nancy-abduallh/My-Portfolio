@@ -235,33 +235,46 @@
         let x = 0, y = 0, z = 0, rotY = 0, rotX = 0, scale = 1, op = 1, zIdx = 100, shade = 0;
 
         if (currentMode === 'helix') {
-          // Matches motion.dev/ui HELIX spiral — dramatic 3D curve & vertical wave!
-          const stepDeg = mobile ? 50 : 44;
-          const ang = (d * stepDeg * Math.PI) / 180;
-          const radius = mobile ? Math.min(205, w * 0.56) : Math.min(410, w * 0.36);
-          x = Math.sin(ang) * radius;
-          z = Math.cos(ang) * radius - radius;
-          y = d * (mobile ? 38 : 52);
-          rotY = d * stepDeg * 0.78;
-          rotX = -d * 2.4;
-          scale = clamp(1 - absD * (mobile ? 0.1 : 0.085), 0.62, 1.0);
-          op = absD > (mobile ? 2.8 : 3.6) ? 0 : clamp(1.12 - absD * 0.22, 0.2, 1);
-          shade = clamp(absD * 0.18, 0, 0.62);
-          zIdx = Math.round(200 - absD * 20);
+          // Matches motion.dev/ui HELIX spiral — crisp outward fan, ZERO center overlap on mobile!
+          if (mobile) {
+            const gapX = Math.min(258, w * 0.68);
+            x = d * gapX;
+            z = -absD * 110;
+            y = d * 22;
+            rotY = -d * 24;
+            rotX = -d * 1.8;
+            scale = clamp(1 - absD * 0.16, 0.72, 1.0);
+            op = absD > 2.15 ? 0 : clamp(1 - absD * 0.34, 0, 1);
+            shade = clamp(absD * 0.32, 0, 0.72);
+            zIdx = Math.round(300 - absD * 50);
+          } else {
+            const stepDeg = 44;
+            const ang = (d * stepDeg * Math.PI) / 180;
+            const radius = Math.min(410, w * 0.36);
+            x = Math.sin(ang) * radius;
+            z = Math.cos(ang) * radius - radius;
+            y = d * 48;
+            rotY = -d * stepDeg * 0.62;
+            rotX = -d * 2.2;
+            scale = clamp(1 - absD * 0.095, 0.64, 1.0);
+            op = absD > 3.5 ? 0 : clamp(1.08 - absD * 0.24, 0.18, 1);
+            shade = clamp(absD * 0.22, 0, 0.64);
+            zIdx = Math.round(300 - absD * 40);
+          }
         } else if (currentMode === 'slider') {
           // Sleek horizontal panoramic 3D card ribbon
-          const gap = mobile ? w * 0.74 : Math.min(395, w * 0.34);
+          const gap = mobile ? Math.min(268, w * 0.74) : Math.min(395, w * 0.34);
           x = d * gap;
-          z = -absD * (mobile ? 70 : 95);
+          z = -absD * (mobile ? 85 : 95);
           rotY = -d * (mobile ? 18 : 22);
-          scale = clamp(1 - absD * 0.11, 0.68, 1);
-          op = absD > (mobile ? 2.4 : 3.4) ? 0 : clamp(1.1 - absD * 0.22, 0.22, 1);
-          shade = clamp(absD * 0.2, 0, 0.58);
-          zIdx = Math.round(200 - absD * 18);
+          scale = clamp(1 - absD * 0.13, 0.70, 1);
+          op = absD > (mobile ? 2.1 : 3.4) ? 0 : clamp(1.04 - absD * 0.28, 0, 1);
+          shade = clamp(absD * 0.26, 0, 0.64);
+          zIdx = Math.round(300 - absD * 40);
         }
 
         plate.style.transform =
-          `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) ` +
+          `perspective(${mobile ? 1050 : 1350}px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) ` +
           `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         plate.style.opacity = op.toFixed(3);
         plate.style.zIndex = String(zIdx);

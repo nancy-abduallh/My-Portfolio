@@ -152,6 +152,8 @@
   position: relative;
   width: 100%;
   margin: 0 auto;
+  overflow-x: clip;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   outline: none;
@@ -168,6 +170,7 @@
   justify-content: center;
   cursor: grab;
   touch-action: pan-y;
+  overflow: visible;
 }
 
 .sk-stage.mode-slider {
@@ -178,28 +181,31 @@
   cursor: grabbing;
 }
 
+/* Soft pure radial glow (no expensive GPU blur filter pass!) */
 .sk-floor-glow {
   position: absolute;
-  bottom: 4%;
+  bottom: 2%;
   left: 50%;
-  width: min(560px, 84vw);
-  height: 80px;
+  width: min(560px, 90vw);
+  height: 110px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(247, 59, 32, 0.36) 0%, rgba(255, 148, 72, 0.1) 46%, transparent 74%);
-  filter: blur(24px);
+  background: radial-gradient(ellipse at center, rgba(247, 59, 32, 0.32) 0%, rgba(255, 148, 72, 0.12) 42%, transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
 
+/* transform-style: flat keeps crisp per-card 3D tilt while STRICTLY obeying z-index
+   — eliminates 3D plane intersection/bleed-through on mobile & desktop! */
 .sk-track {
   position: relative;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
+  transform-style: flat !important;
   display: flex;
   align-items: center;
   justify-content: center;
+  touch-action: pan-y;
 }
 
 /* ── Redesigned High-Craft 3D Skill Plate Card ─────────────── */
@@ -214,14 +220,15 @@
   gap: 0.9rem;
   background:
     radial-gradient(120% 80% at 88% 0%, var(--sk-accent-soft, rgba(247, 59, 32, 0.24)), transparent 62%),
-    linear-gradient(165deg, rgba(44, 13, 9, 0.92) 0%, rgba(20, 5, 4, 0.96) 100%);
+    linear-gradient(165deg, #2b0c08 0%, #140403 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
     0 26px 68px rgba(0, 0, 0, 0.56),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-  -webkit-backface-visibility: visible;
+  transform-style: flat !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  isolation: isolate;
   cursor: pointer;
   will-change: transform, opacity;
   overflow: hidden;
@@ -504,17 +511,26 @@
 /* ── Mobile Sizing ─────────────────────────────────────────── */
 @media (max-width: 640px) {
   .sk-stage {
-    height: 365px;
+    height: 368px;
     perspective: 1100px;
   }
   .sk-stage.mode-slider {
-    height: 325px;
+    height: 332px;
   }
   .sk-plate {
-    width: min(76vw, 275px);
-    min-height: 270px;
-    padding: 1.25rem 1.15rem;
+    width: min(78vw, 288px);
+    min-height: 274px;
+    padding: 1.25rem 1.15rem 1.18rem;
     border-radius: 20px;
+    box-shadow:
+      0 22px 54px rgba(0, 0, 0, 0.68),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .sk-plate.is-center {
+    box-shadow:
+      0 26px 62px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(255, 159, 67, 0.42),
+      0 12px 38px var(--sk-accent-soft, rgba(247, 59, 32, 0.34));
   }
   .sk-plate-icon {
     width: 44px;
@@ -523,11 +539,19 @@
     border-radius: 13px;
   }
   .sk-plate-title {
-    font-size: 1.12rem;
+    font-size: 1.1rem;
   }
   .sk-plate-tags .sk-chip {
     font-size: 0.67rem;
     padding: 0.24rem 0.56rem;
+  }
+  .sk-controls {
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+  }
+  .sk-nav-btn {
+    width: 38px;
+    height: 38px;
   }
 }
 

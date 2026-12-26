@@ -98,8 +98,8 @@
   /* ── 2. SCROLL-LINKED WATERMARK DRIFT & SMART CAPSULE TUCK ── */
   function initScrollChoreography() {
     const capsule = document.getElementById('jetonBottomNav');
-    const cfDock = () => document.querySelector('#projects .cf-dock');
     const footer = document.querySelector('footer');
+    let cachedDock = document.querySelector('#projects .cf-dock');
     let ticking = false;
 
     function update() {
@@ -107,27 +107,28 @@
       const vh = window.innerHeight;
       const rtl = document.documentElement.dir === 'rtl';
 
-      // Parallax horizontal glide on each section watermark
+      // Parallax horizontal glide on each visible section watermark
       if (!prefersReduced()) {
-        watermarkNodes.forEach(({ sec, el, dir }) => {
-          const r = sec.getBoundingClientRect();
-          if (r.bottom < -120 || r.top > vh + 120) return;
-          const progress = (vh - r.top) / (vh + r.height); // 0 -> 1
-          const shift = (progress - 0.5) * 140 * dir;
-          if (rtl) {
-            el.style.transform = `translate3d(calc(50% + ${(-shift).toFixed(1)}px), 0, 0)`;
-          } else {
-            el.style.transform = `translate3d(calc(-50% + ${shift.toFixed(1)}px), 0, 0)`;
-          }
-        });
+        for (let i = 0; i < watermarkNodes.length; i++) {
+          const item = watermarkNodes[i];
+          const r = item.sec.getBoundingClientRect();
+          if (r.bottom < -120 || r.top > vh + 120) continue;
+          const progress = (vh - r.top) / (vh + r.height);
+          const shift = (progress - 0.5) * 140 * item.dir;
+          item.el.style.transform = rtl
+            ? `translate3d(calc(50% + ${(-shift).toFixed(1)}px), 0, 0)`
+            : `translate3d(calc(-50% + ${shift.toFixed(1)}px), 0, 0)`;
+        }
       }
 
       // Gently tuck bottom capsule nav while reading Coverflow dock or Footer
       if (capsule) {
         let shouldTuck = false;
-        const dock = cfDock();
-        if (dock && dock.offsetParent !== null) {
-          const dr = dock.getBoundingClientRect();
+        if (!cachedDock || !document.body.contains(cachedDock)) {
+          cachedDock = document.querySelector('#projects .cf-dock');
+        }
+        if (cachedDock && cachedDock.offsetParent !== null) {
+          const dr = cachedDock.getBoundingClientRect();
           if (dr.top < vh - 10 && dr.bottom > vh - 120) shouldTuck = true;
         }
         if (footer) {

@@ -579,3 +579,62 @@
 [data-theme="light"] .exp-num-tag {
   color: rgba(247, 59, 32, 0.13) !important;
 }
+
+/* ── 8. SMOOTH SCROLL & GPU FRAME-PACING POLISH (Web + Mobile) ─ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+  overscroll-behavior-x: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  overscroll-behavior-x: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent accidental horizontal scroll lock on vertical swipes over 3D stages */
+.cf-showcase,
+.cf-stage,
+.cf-track,
+.sk-showcase,
+.sk-stage,
+.sk-track {
+  touch-action: pan-y;
+}
+
+/* Isolate heavy below-fold sections so scroll repaints stay localized on GPU */
+#about,
+#projects,
+#experience,
+#skills,
+#gallery,
+#education,
+#contact {
+  contain: layout style;
+}
+
+/* Keep mobile scroll locked at 60–120fps by trimming expensive multi-card GPU blurs */
+@media (max-width: 768px) {
+  .about-profile-card,
+  .detail-item,
+  .lang-item,
+  .about-lead,
+  .timeline-item,
+  .edu-card,
+  .cert-item,
+  .c-method,
+  .contact-form,
+  .hs-dock,
+  .hs-node {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

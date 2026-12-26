@@ -307,6 +307,29 @@
     let navHovered = false;
     let ticking = false;
 
+    // Cache layout offsets to eliminate forced reflows during scroll!
+    let cachedDocH = 1;
+    let cachedHeroH = 800;
+    let sectionOffsets = [];
+    let tlTop = 0;
+    let tlBottom = 0;
+
+    function measureLayout() {
+      const vh = window.innerHeight;
+      cachedDocH = Math.max(1, document.documentElement.scrollHeight - vh);
+      cachedHeroH = hero ? (hero.offsetHeight || vh) : vh;
+      sectionOffsets = sections.map(s => ({ id: s.id, top: s.offsetTop }));
+      if (tlWrap) {
+        const r = tlWrap.getBoundingClientRect();
+        tlTop = r.top + window.scrollY;
+        tlBottom = tlTop + r.height;
+      }
+    }
+    measureLayout();
+    window.addEventListener('resize', measureLayout, { passive: true });
+    window.addEventListener('load', measureLayout, { passive: true });
+    window.addEventListener('langChanged', () => setTimeout(measureLayout, 80));
+
     nav?.addEventListener('mouseenter', () => { navHovered = true; nav.classList.remove('nav-hidden'); });
     nav?.addEventListener('mouseleave', () => { navHovered = false; });
 
@@ -314,12 +337,11 @@
       ticking = false;
       const sy = window.scrollY;
       const vh = window.innerHeight;
-      const docH = Math.max(1, document.documentElement.scrollHeight - vh);
 
       // 1) GPU scroll progress rail
       if (progressEl) {
-        const p = Math.min(1, Math.max(0, sy / docH));
-        progressEl.style.transform = `scaleX(${p})`;
+        const p = Math.min(1, Math.max(0, sy / cachedDocH));
+        progressEl.style.transform = `scaleX(${p.toFixed(4)})`;
       }
 
       // 2) Smart navbar hide on deep downward scroll, show immediately on scroll up
@@ -336,9 +358,11 @@
       }
       lastY = sy;
 
-      // 3) Sync nav sliding pill when active section changes
+      // 3) Sync nav sliding pill when active section changes (zero layout reads!)
       let cur = '';
-      sections.forEach(s => { if (sy >= s.offsetTop - 280) cur = s.id; });
+      for (let i = 0; i < sectionOffsets.length; i++) {
+        if (sy >= sectionOffsets[i].top - 280) cur = sectionOffsets[i].id;
+      }
       if (cur !== lastActiveId) {
         lastActiveId = cur;
         navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
@@ -349,9 +373,8 @@
 
       // 4) Hero scroll parallax depth & smooth fade-out (desktop full-bleed only)
       if (hero && heroInner && window.innerWidth > 960) {
-        const hH = hero.offsetHeight || vh;
-        if (sy < hH * 1.15) {
-          const p = Math.min(1, Math.max(0, sy / hH));
+        if (sy < cachedHeroH * 1.15) {
+          const p = Math.min(1, Math.max(0, sy / cachedHeroH));
           heroInner.style.transform = `translate3d(0, ${(p * 56).toFixed(1)}px, 0)`;
           heroInner.style.opacity = String(Math.max(0, 1 - p * 1.18).toFixed(3));
         }
@@ -360,19 +383,20 @@
         heroInner.style.opacity = '';
       }
 
-      // 5) Live scroll-drawn career timeline beam + dot ignition
-      if (tlWrap && tlBar) {
+      // 5) Live scroll-drawn career timeline beam (skip DOM reads when off-screen!)
+      if (tlWrap && tlBar && sy + vh > tlTop - 160 && sy < tlBottom + 160) {
         const r = tlWrap.getBoundingClientRect();
         const triggerY = vh * 0.62;
         const progress = Math.min(1, Math.max(0, (triggerY - r.top) / Math.max(1, r.height)));
         tlBar.style.transform = `scaleY(${progress.toFixed(4)})`;
 
-        tlItems.forEach(item => {
+        for (let i = 0; i < tlItems.length; i++) {
+          const item = tlItems[i];
           const dot = item.querySelector('.tl-dot');
-          if (!dot) return;
+          if (!dot) continue;
           const dr = dot.getBoundingClientRect();
           item.classList.toggle('dot-lit', dr.top + dr.height / 2 <= triggerY + 12);
-        });
+        }
       }
     }
 
