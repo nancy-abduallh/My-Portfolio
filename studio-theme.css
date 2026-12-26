@@ -1,0 +1,581 @@
+/* ══════════════════════════════════════════════════════════════
+   studio-theme.css — Cohesive Cinematic Studio Palette & Sections
+   · Upgrades ALL sections (About, Experience, Skills, Gallery,
+     Education, Contact, Footer) to match the breathtaking dark
+     obsidian/espresso quality of Featured Projects!
+   · Also makes the Light theme crisp & editorial (never washed out)
+   · Dual-column alternating cinematic Work Experience timeline
+   · Tight, full, balanced Project Gallery bento layout
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 0. HERO — SEAMLESS OBSIDIAN & MOLTEN-CORAL KEYNOTE STAGE ─ */
+#hero.jh-hero {
+  background:
+    radial-gradient(62% 72% at 76% 50%, rgba(247, 59, 32, 0.22) 0%, rgba(168, 24, 14, 0.12) 45%, transparent 72%),
+    linear-gradient(135deg, #0d0202 0%, #150403 55%, #0c0202 100%) !important;
+}
+
+#hero .jh-video-wrap {
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  opacity: 0.96 !important;
+}
+
+#hero .jh-hero-video {
+  object-position: 69% 48% !important;
+  opacity: 1 !important;
+}
+
+[dir="rtl"] #hero .jh-hero-video {
+  object-position: 31% 48% !important;
+}
+
+#hero .jh-shade {
+  background:
+    linear-gradient(90deg, rgba(10, 2, 2, 0.90) 0%, rgba(10, 2, 2, 0.68) 36%, rgba(10, 2, 2, 0.14) 56%, rgba(10, 2, 2, 0.0) 76%, rgba(10, 2, 2, 0.16) 100%),
+    linear-gradient(to top, rgba(12, 2, 2, 0.72) 0%, transparent 22%),
+    linear-gradient(to bottom, rgba(10, 2, 2, 0.42) 0%, transparent 16%) !important;
+}
+
+[dir="rtl"] #hero .jh-shade {
+  background:
+    linear-gradient(270deg, rgba(10, 2, 2, 0.90) 0%, rgba(10, 2, 2, 0.68) 36%, rgba(10, 2, 2, 0.14) 56%, rgba(10, 2, 2, 0.0) 76%, rgba(10, 2, 2, 0.16) 100%),
+    linear-gradient(to top, rgba(12, 2, 2, 0.72) 0%, transparent 22%),
+    linear-gradient(to bottom, rgba(10, 2, 2, 0.42) 0%, transparent 16%) !important;
+}
+
+#hero .jh-btn--white {
+  color: #160403 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #ffe6de 100%) !important;
+  box-shadow: 0 12px 34px rgba(247, 59, 32, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4) !important;
+}
+
+#hero .jh-badge {
+  background: rgba(247, 59, 32, 0.14) !important;
+  border-color: rgba(255, 130, 96, 0.45) !important;
+}
+
+#hero .jh-badge .pulse-dot {
+  background: #ff6854 !important;
+  box-shadow: 0 0 10px #f73b20 !important;
+}
+
+/* ── 1. GLOBAL DARK STUDIO BACKGROUNDS (Default Cinematic Look) ─ */
+[data-theme="dark"] {
+  --sx-base: #120403;
+  --sx-base-2: #1c0605;
+  --sx-card-bg: linear-gradient(165deg, rgba(42, 12, 8, 0.88) 0%, rgba(22, 6, 4, 0.94) 100%);
+  --sx-border: rgba(255, 255, 255, 0.11);
+  --sx-border-coral: rgba(247, 59, 32, 0.34);
+  --color-ink-roast: #ffffff !important;
+  --text: #fff5f2 !important;
+  --text-muted: #dec4be !important;
+}
+
+[data-theme="dark"] body {
+  background: #100302 !important;
+  color: #fff5f2 !important;
+}
+
+/* About — Obsidian Espresso with glowing amber/coral orbital rings */
+[data-theme="dark"] #about {
+  background:
+    radial-gradient(55% 48% at 14% 22%, rgba(247, 59, 32, 0.24) 0%, transparent 65%),
+    radial-gradient(50% 45% at 88% 85%, rgba(255, 148, 72, 0.14) 0%, transparent 68%),
+    linear-gradient(180deg, #120403 0%, #1a0605 55%, #160504 100%) !important;
+}
+[data-theme="dark"] #about::before {
+  opacity: 0.72 !important;
+}
+
+/* Experience — Deep Smoked Charcoal-Burgundy Blueprint Stage */
+[data-theme="dark"] #experience {
+  background:
+    radial-gradient(58% 42% at 50% 10%, rgba(247, 59, 32, 0.22) 0%, transparent 66%),
+    radial-gradient(48% 48% at 8% 72%, rgba(255, 130, 68, 0.13) 0%, transparent 65%),
+    radial-gradient(42% 40% at 92% 60%, rgba(247, 59, 32, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #110405 0%, #190505 50%, #0f0404 100%) !important;
+}
+[data-theme="dark"] #experience::before {
+  opacity: 0.65 !important;
+  background-image:
+    linear-gradient(90deg, rgba(255, 118, 92, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 118, 92, 0.06) 1px, transparent 1px) !important;
+  background-size: 96px 96px !important;
+}
+
+/* Skills — Midnight Carbon-Ink Tech Constellation */
+[data-theme="dark"] #skills {
+  background:
+    radial-gradient(56% 48% at 50% 42%, rgba(247, 59, 32, 0.26) 0%, transparent 68%),
+    radial-gradient(42% 40% at 88% 12%, rgba(255, 168, 86, 0.14) 0%, transparent 64%),
+    linear-gradient(180deg, #0d0303 0%, #170505 50%, #110404 100%) !important;
+}
+[data-theme="dark"] #skills::before {
+  opacity: 0.85 !important;
+  background-image: radial-gradient(rgba(255, 128, 98, 0.28) 1.3px, transparent 1.7px) !important;
+  background-size: 30px 30px !important;
+}
+
+/* Gallery — Velvet Garnet Cinema Wall */
+[data-theme="dark"] #gallery {
+  background:
+    radial-gradient(50% 45% at 15% 18%, rgba(247, 59, 32, 0.24) 0%, transparent 65%),
+    radial-gradient(48% 52% at 88% 82%, rgba(255, 148, 72, 0.15) 0%, transparent 66%),
+    linear-gradient(180deg, #120405 0%, #1e0706 50%, #130404 100%) !important;
+}
+
+/* Education — Smoked Mahogany Academic Vault */
+[data-theme="dark"] #education {
+  background:
+    radial-gradient(52% 45% at 12% 85%, rgba(247, 59, 32, 0.22) 0%, transparent 65%),
+    radial-gradient(46% 42% at 88% 20%, rgba(255, 178, 96, 0.13) 0%, transparent 65%),
+    linear-gradient(180deg, #110404 0%, #1a0605 55%, #120404 100%) !important;
+}
+
+/* Contact — Grand Coral-Ember Finale */
+[data-theme="dark"] #contact {
+  background:
+    radial-gradient(75% 58% at 50% 108%, rgba(247, 59, 32, 0.42) 0%, rgba(255, 120, 62, 0.16) 42%, transparent 74%),
+    radial-gradient(46% 40% at 14% 20%, rgba(247, 59, 32, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, #130404 0%, #210705 60%, #2a0805 100%) !important;
+}
+
+/* High-contrast Light Mode override (in case user toggles sun icon) */
+[data-theme="light"] #about,
+[data-theme="light"] #experience,
+[data-theme="light"] #skills,
+[data-theme="light"] #gallery,
+[data-theme="light"] #education,
+[data-theme="light"] #contact {
+  background-color: #faf6f4;
+}
+
+/* ── 2. PREMIUM SMOKED-GLASS CARD SURFACES (DARK STUDIO) ──── */
+[data-theme="dark"] .about-profile-card,
+[data-theme="dark"] .timeline-item,
+[data-theme="dark"] .edu-card,
+[data-theme="dark"] .cert-item,
+[data-theme="dark"] .c-method,
+[data-theme="dark"] .contact-form,
+[data-theme="dark"] .detail-item {
+  background: linear-gradient(165deg, rgba(46, 14, 10, 0.72) 0%, rgba(22, 6, 4, 0.88) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+[data-theme="dark"] .detail-item {
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+[data-theme="dark"] .about-profile-card .about-name,
+[data-theme="dark"] .sec-title,
+[data-theme="dark"] .tl-role,
+[data-theme="dark"] .edu-degree,
+[data-theme="dark"] .cert-name,
+[data-theme="dark"] .c-method-val,
+[data-theme="dark"] .detail-item span {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .about-lead {
+  color: #fff0ec !important;
+}
+
+[data-theme="dark"] .about-text,
+[data-theme="dark"] .about-content-col p,
+[data-theme="dark"] .contact-text,
+[data-theme="dark"] .edu-extra,
+[data-theme="dark"] .cert-issuer,
+[data-theme="dark"] .tl-company {
+  color: #e2c9c2 !important;
+}
+
+[data-theme="dark"] .lang-lbl,
+[data-theme="dark"] .lang-name,
+[data-theme="dark"] .lang-pct {
+  color: #f6e3de !important;
+}
+
+[data-theme="dark"] .lang-bar {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Marquee dark studio integration */
+[data-theme="dark"] .tech-marquee {
+  background: linear-gradient(90deg, #0d0202 0%, #1d0604 50%, #0d0202 100%) !important;
+  border-top: 1px solid rgba(255, 118, 92, 0.22) !important;
+  border-bottom: 1px solid rgba(255, 118, 92, 0.22) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Crisp glowing section number badges in dark studio */
+[data-theme="dark"] .sec-num {
+  background: rgba(247, 59, 32, 0.16) !important;
+  border-color: rgba(247, 59, 32, 0.48) !important;
+  color: #ff9d8f !important;
+  box-shadow: 0 0 22px rgba(247, 59, 32, 0.25);
+}
+
+/* Contact buttons & inputs in dark studio */
+[data-theme="dark"] .form-control {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .form-control option {
+  background: #1b0503;
+  color: #ffffff;
+}
+
+/* ── 3. ABOUT SECTION REFINEMENTS ──────────────────────────── */
+#about .about-grid {
+  align-items: stretch;
+}
+
+#about .about-profile-card {
+  justify-content: center;
+  border-radius: 26px !important;
+}
+
+#about .detail-item {
+  padding: 1.05rem 1.2rem !important;
+}
+
+/* ── 4. WORK EXPERIENCE — CINEMATIC DUAL-COLUMN TIMELINE ───── */
+@media (min-width: 960px) {
+  #experience .timeline {
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    padding: 1.2rem 0 2rem !important;
+    counter-reset: exp-counter;
+  }
+
+  /* Center spine */
+  #experience .timeline::before {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: 2px !important;
+    background: linear-gradient(180deg, rgba(247, 59, 32, 0.35), rgba(255, 255, 255, 0.12) 85%, transparent) !important;
+  }
+
+  #experience .tl-progress-bar {
+    left: 50% !important;
+    right: auto !important;
+    transform-origin: top center;
+    margin-left: -1.25px;
+    width: 2.5px !important;
+  }
+
+  #experience .timeline-item {
+    counter-increment: exp-counter;
+    position: relative !important;
+    width: calc(50% - 44px) !important;
+    margin-bottom: 2.2rem !important;
+    padding: 1.65rem 1.75rem !important;
+    border-radius: 22px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Odd items (index 0, 2, 4...) -> LEFT column */
+  #experience .timeline-item.exp-left {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+  }
+
+  /* Even items (index 1, 3, 5...) -> RIGHT column */
+  #experience .timeline-item.exp-right {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    margin-top: -2.6rem !important;
+  }
+
+  #experience .timeline-item.exp-first {
+    margin-top: 0 !important;
+  }
+
+  #experience .timeline-item.dot-lit {
+    border-color: rgba(247, 59, 32, 0.48) !important;
+  }
+
+  /* RTL flips cleanly */
+  [dir="rtl"] #experience .timeline-item.exp-left {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+  }
+  [dir="rtl"] #experience .timeline-item.exp-right {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+  }
+
+  /* Connector hairline bridge from card to center spine */
+  #experience .timeline-item::after {
+    content: '';
+    position: absolute;
+    top: 38px;
+    width: 30px;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(247, 59, 32, 0.55), rgba(247, 59, 32, 0.15));
+    pointer-events: none;
+  }
+  #experience .timeline-item.exp-left::after {
+    right: -32px;
+    left: auto;
+  }
+  #experience .timeline-item.exp-right::after {
+    left: -32px;
+    right: auto;
+    background: linear-gradient(270deg, rgba(247, 59, 32, 0.55), rgba(247, 59, 32, 0.15));
+  }
+  [dir="rtl"] #experience .timeline-item.exp-left::after {
+    left: -32px;
+    right: auto;
+  }
+  [dir="rtl"] #experience .timeline-item.exp-right::after {
+    right: -32px;
+    left: auto;
+  }
+
+  /* Center spine dot alignment */
+  #experience .timeline-item .tl-dot {
+    top: 30px !important;
+    width: 16px !important;
+    height: 16px !important;
+  }
+  #experience .timeline-item.exp-left .tl-dot {
+    right: -52px !important;
+    left: auto !important;
+  }
+  #experience .timeline-item.exp-right .tl-dot {
+    left: -52px !important;
+    right: auto !important;
+  }
+  [dir="rtl"] #experience .timeline-item.exp-left .tl-dot {
+    left: -52px !important;
+    right: auto !important;
+  }
+  [dir="rtl"] #experience .timeline-item.exp-right .tl-dot {
+    right: -52px !important;
+    left: auto !important;
+  }
+
+  /* Chapter index rendered cleanly via .exp-num-tag span */
+}
+
+/* Override mobile.css/motion.css spotlight conflict on exp counter */
+#experience .timeline-item.fx-spot-card::before {
+  content: '' !important;
+}
+@media (min-width: 960px) {
+  #experience .timeline-item .exp-num-tag {
+    position: absolute;
+    top: 1.15rem;
+    inset-inline-end: 1.35rem;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: rgba(255, 130, 96, 0.16);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+/* Period badge & active role indicator */
+#experience .tl-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(247, 59, 32, 0.14);
+  border: 1px solid rgba(247, 59, 32, 0.35);
+  color: #ff9d8f !important;
+  margin-bottom: 0.8rem;
+}
+
+#experience .timeline-item.is-current .tl-period::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #35e58f;
+  box-shadow: 0 0 10px #35e58f;
+  animation: cfPulseDot 1.6s ease-in-out infinite;
+}
+
+#experience .tl-role {
+  font-size: 1.24rem !important;
+  font-weight: 700 !important;
+  line-height: 1.28 !important;
+  margin-bottom: 0.45rem;
+  padding-inline-end: 2.8rem;
+}
+
+#experience .tl-company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+#experience .tl-company i {
+  color: #f73b20;
+}
+
+#experience .tl-desc li {
+  font-size: 0.9rem !important;
+  line-height: 1.66 !important;
+  margin-bottom: 0.5rem;
+}
+
+/* ── 5. PROJECT GALLERY — TIGHT, BALANCED CINEMA BENTO ─────── */
+#gallery .gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: 235px !important;
+  grid-auto-flow: dense !important;
+  gap: 1.15rem !important;
+}
+
+#gallery .gi {
+  clip-path: none !important; /* prevent blank mid-clip tiles in screenshots */
+  min-height: 0;
+  border-radius: 20px !important;
+}
+
+#gallery .gi.wide {
+  grid-column: span 2 !important;
+}
+
+#gallery .gi img,
+#gallery .gi video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+#gallery .gi-overlay {
+  opacity: 0.92;
+  background: linear-gradient(to top, rgba(16, 3, 2, 0.86) 0%, rgba(16, 3, 2, 0.18) 42%, transparent 72%) !important;
+}
+
+#gallery .gi-label {
+  transform: translateY(0) !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.1em !important;
+}
+
+@media (max-width: 900px) {
+  #gallery .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 175px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #gallery .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 132px !important;
+    gap: 0.65rem !important;
+  }
+}
+
+/* ── 6. EDUCATION & CERTIFICATES REFINEMENTS ───────────────── */
+#education .edu-card {
+  border-radius: 24px !important;
+  padding: 2.1rem 2rem !important;
+}
+
+#education .edu-card::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 24px !important;
+  right: 24px !important;
+  bottom: auto !important;
+  width: auto !important;
+  height: 2.5px !important;
+  background: linear-gradient(90deg, transparent, #f73b20, #ffd166, transparent) !important;
+  border-radius: 9999px !important;
+}
+
+#education .cert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.05rem;
+}
+
+#education .cert-item {
+  border-radius: 18px !important;
+}
+
+/* ── 7. CONTACT & FOOTER POLISH ────────────────────────────── */
+#contact .contact-form {
+  border-radius: 26px !important;
+  padding: 2.2rem !important;
+}
+
+#contact .c-method {
+  border-radius: 18px !important;
+}
+
+/* Keep navbar crisp over the dark cinematic studio pages */
+[data-theme="dark"] nav:not(.scrolled) {
+  background: rgba(18, 4, 3, 0.24);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] nav:not(.scrolled) .nav-logo,
+[data-theme="dark"] nav:not(.scrolled) .nav-links a {
+  color: #ffffff;
+}
+
+/* Ensure cards revealed immediately look vivid (never washed-out!) */
+.section-header,
+.about-profile-card,
+.detail-item,
+.timeline-item,
+.edu-card,
+.cert-item,
+.c-method,
+.gi {
+  filter: none;
+}
+
+/* Light-mode readable tweaks for dual-column timeline */
+[data-theme="light"] #experience .tl-period {
+  background: rgba(247, 59, 32, 0.08);
+  color: #d62810 !important;
+}
+[data-theme="light"] #experience .tl-company {
+  border-bottom-color: rgba(54, 8, 2, 0.12);
+}
+[data-theme="light"] .exp-num-tag {
+  color: rgba(247, 59, 32, 0.13) !important;
+}

@@ -32,6 +32,7 @@
 
         function onEnter() {
             rect = el.getBoundingClientRect();
+            el.classList.add('is-tilting');
             el.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s ease';
         }
 
@@ -59,6 +60,7 @@
         function onLeave() {
             rect = null;
             if (raf) cancelAnimationFrame(raf);
+            el.classList.remove('is-tilting');
             el.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease';
             el.style.transform = '';
             if (glare) glare.style.opacity = '0';

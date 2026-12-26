@@ -1,0 +1,539 @@
+/* ══════════════════════════════════════════════════════════════
+   skills-helix.css — Motion UI 3D Helix / Slider / Grid Showcase
+   · Echoes motion.dev/ui HELIX mode with Nancy's coral/obsidian
+     luxury dark glass design!
+   · Modes: HELIX (default!) · SLIDER · GRID
+   · Upgrades Skill cards into high-contrast architectural plates
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Top Header Bar (`LIVE · STACK` + Mode Tabs) ───────────── */
+.sk-header-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 auto 1.65rem;
+  position: relative;
+  z-index: 4;
+}
+
+.sk-hatch {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      rgba(255, 130, 96, 0.14) 0px,
+      rgba(255, 130, 96, 0.14) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="light"] .sk-hatch {
+  border-color: rgba(54, 8, 2, 0.12);
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      rgba(247, 59, 32, 0.12) 0px,
+      rgba(247, 59, 32, 0.12) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    rgba(54, 8, 2, 0.02);
+}
+
+.sk-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: 9999px;
+  background: #170403;
+  border: 1px solid rgba(247, 59, 32, 0.42);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 236, 0.94);
+  box-shadow: 0 0 18px rgba(247, 59, 32, 0.24);
+}
+
+.sk-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f73b20;
+  box-shadow: 0 0 8px #f73b20;
+  animation: cfPulseDot 1.6s ease-in-out infinite;
+}
+
+.sk-modes {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .sk-modes {
+  background: rgba(54, 8, 2, 0.06);
+  border-color: rgba(54, 8, 2, 0.14);
+}
+
+.sk-mode-pill {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] .sk-mode-pill {
+  background: #170403;
+}
+
+.sk-mode-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  color: rgba(255, 237, 234, 0.72);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.52rem 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.sk-mode-btn.active {
+  color: #160403;
+}
+
+[data-theme="light"] .sk-mode-btn {
+  color: rgba(54, 8, 2, 0.68);
+}
+
+[data-theme="light"] .sk-mode-btn.active {
+  color: #ffffff;
+}
+
+[lang="ar"] .sk-mode-btn {
+  font-family: 'Cairo', sans-serif;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+/* ── 3D Helix / Slider Stage ───────────────────────────────── */
+.sk-showcase {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.sk-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 44vw, 500px);
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.sk-stage.mode-slider {
+  height: clamp(340px, 38vw, 430px);
+}
+
+.sk-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.sk-floor-glow {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: min(560px, 84vw);
+  height: 80px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(247, 59, 32, 0.36) 0%, rgba(255, 148, 72, 0.1) 46%, transparent 74%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sk-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Redesigned High-Craft 3D Skill Plate Card ─────────────── */
+.sk-plate {
+  position: absolute;
+  width: clamp(255px, 28vw, 355px);
+  min-height: clamp(285px, 26vw, 330px);
+  padding: 1.55rem 1.45rem 1.45rem;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background:
+    radial-gradient(120% 80% at 88% 0%, var(--sk-accent-soft, rgba(247, 59, 32, 0.24)), transparent 62%),
+    linear-gradient(165deg, rgba(44, 13, 9, 0.92) 0%, rgba(20, 5, 4, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 26px 68px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  cursor: pointer;
+  will-change: transform, opacity;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+/* Top glowing prismatic accent beam */
+.sk-plate::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, var(--sk-accent, #f73b20), #ffd166, transparent);
+  background-size: 220% 100%;
+  animation: fxGradientSlide 4.2s linear infinite;
+  pointer-events: none;
+}
+
+.sk-plate:not(.is-center):hover {
+  border-color: rgba(255, 138, 102, 0.65);
+  box-shadow: 0 30px 76px rgba(0, 0, 0, 0.65), 0 0 28px rgba(247, 59, 32, 0.26);
+}
+
+.sk-plate.is-center {
+  border-color: var(--sk-accent, rgba(247, 59, 32, 0.85));
+  box-shadow:
+    0 34px 92px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 159, 67, 0.35),
+    0 18px 60px var(--sk-accent-soft, rgba(247, 59, 32, 0.3));
+}
+
+.sk-plate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sk-plate-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--sk-accent, #f73b20), #c8220d);
+  box-shadow:
+    0 10px 26px var(--sk-accent-soft, rgba(247, 59, 32, 0.42)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.sk-plate-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.28rem;
+}
+
+[dir="rtl"] .sk-plate-meta {
+  align-items: flex-start;
+}
+
+.sk-plate-num {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: -0.04em;
+}
+
+.sk-plate-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffd5cb;
+}
+
+.sk-plate-cat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sk-accent, #ff8a78);
+  margin-bottom: -0.55rem;
+}
+
+.sk-plate-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #ffffff;
+}
+
+[lang="ar"] .sk-plate-title {
+  font-family: 'Cairo', sans-serif;
+}
+
+.sk-plate-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.sk-plate-tags .sk-chip {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fdedea;
+  line-height: 1.2;
+}
+
+.sk-plate-tags .sk-chip.is-hot {
+  background: rgba(247, 59, 32, 0.28);
+  border-color: rgba(255, 138, 120, 0.55);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(247, 59, 32, 0.28);
+}
+
+.sk-plate-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 3, 2, 0.12), rgba(16, 3, 2, 0.56));
+  opacity: var(--sk-shade, 0);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ── Controls Row ──────────────────────────────────────────── */
+.sk-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.sk-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sk-nav-btn:hover {
+  background: #f73b20;
+  border-color: #f73b20;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(247, 59, 32, 0.45);
+}
+
+[data-theme="light"] .sk-nav-btn {
+  background: rgba(54, 8, 2, 0.08);
+  border-color: rgba(54, 8, 2, 0.18);
+  color: #360802;
+}
+
+.sk-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sk-dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  padding: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.26);
+  cursor: pointer;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+}
+
+.sk-dot.active {
+  width: 24px;
+  background: #f73b20;
+  box-shadow: 0 0 12px rgba(247, 59, 32, 0.72);
+}
+
+.sk-active-readout {
+  width: 100%;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 218, 0.65);
+}
+
+[data-theme="light"] .sk-active-readout {
+  color: rgba(54, 8, 2, 0.62);
+}
+
+/* ── Visibility Switch (3D Helix/Slider vs Balanced Grid) ──── */
+#skills.sk-mode-3d .skills-grid {
+  display: none !important;
+}
+
+#skills.sk-mode-grid .sk-showcase {
+  display: none !important;
+}
+
+#skills.sk-mode-grid .skills-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 1.25rem !important;
+}
+
+/* Upgrade original grid skill cards too when GRID mode is active! */
+[data-theme="dark"] #skills .skill-card {
+  background:
+    radial-gradient(120% 80% at 90% 0%, rgba(247, 59, 32, 0.16), transparent 60%),
+    linear-gradient(165deg, rgba(46, 14, 10, 0.78) 0%, rgba(20, 5, 4, 0.94) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45) !important;
+  padding: 1.7rem 1.55rem !important;
+}
+
+[data-theme="dark"] #skills .skill-card .skill-icon {
+  background: linear-gradient(135deg, #f73b20, #c8220d) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 22px rgba(247, 59, 32, 0.35);
+}
+
+[data-theme="dark"] #skills .skill-card .skill-cat {
+  color: #ff8a78 !important;
+}
+
+[data-theme="dark"] #skills .skill-card .skill-title {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] #skills .skill-card .tag {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #fdedea !important;
+}
+
+[data-theme="dark"] #skills .skill-card .tag.tag-hot {
+  background: rgba(247, 59, 32, 0.28) !important;
+  border-color: rgba(255, 138, 120, 0.55) !important;
+  color: #ffffff !important;
+}
+
+/* ── Mobile Sizing ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .sk-stage {
+    height: 365px;
+    perspective: 1100px;
+  }
+  .sk-stage.mode-slider {
+    height: 325px;
+  }
+  .sk-plate {
+    width: min(76vw, 275px);
+    min-height: 270px;
+    padding: 1.25rem 1.15rem;
+    border-radius: 20px;
+  }
+  .sk-plate-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+    border-radius: 13px;
+  }
+  .sk-plate-title {
+    font-size: 1.12rem;
+  }
+  .sk-plate-tags .sk-chip {
+    font-size: 0.67rem;
+    padding: 0.24rem 0.56rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-live-dot,
+  .sk-plate::after {
+    animation: none !important;
+  }
+}

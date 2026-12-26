@@ -1,0 +1,24 @@
+{
+  "name": "my-portfolio-webapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Hero3d.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nancy-abduallh/My-Portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nancy-abduallh/My-Portfolio/issues"
+  },
+  "homepage": "https://github.com/nancy-abduallh/My-Portfolio#readme",
+  "dependencies": {
+    "motion": "^15.0.3"
+  }
+}

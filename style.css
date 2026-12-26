@@ -3790,7 +3790,7 @@ h1.hero-name.jeton-hero-title {
   border-radius: var(--radius-cards, 20px) !important;
   border: 1px solid var(--color-sand-wash, #e7dcdb) !important;
   box-shadow: rgba(0, 0, 0, 0.03) 0px -4px 16px 0px, rgba(54, 8, 2, 0.05) 0px 10px 30px 0px !important;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: border-color 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skill-card:hover,

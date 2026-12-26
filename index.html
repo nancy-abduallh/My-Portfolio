@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="en" dir="ltr" data-theme="dark" class="is-loading">
 
 <head>
   <meta charset="UTF-8" />
@@ -17,7 +17,14 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="hero.css" />
   <link rel="stylesheet" href="sections.css" />
+  <link rel="stylesheet" href="motion.css" />
+  <link rel="stylesheet" href="coverflow.css" />
+  <link rel="stylesheet" href="cinematic.css" />
+  <link rel="stylesheet" href="studio-theme.css" />
+  <link rel="stylesheet" href="skills-helix.css" />
+  <link rel="stylesheet" href="hero-stage.css" />
   <link rel="stylesheet" href="mobile.css" />
+  <link rel="stylesheet" href="loader.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <link rel="icon" type="image/x-icon" href="./images/favicon.ico" />
 </head>
@@ -26,14 +33,68 @@
   <!-- SCROLL PROGRESS -->
   <div id="scrollProgress"></div>
 
-  <!-- LOADER -->
-  <div id="loader">
-    <div class="loader-logo">NAF</div>
-    <div class="loader-bar">
-      <div class="loader-prog" id="lp"></div>
+  <!-- CINEMATIC 3D LOADER -->
+  <div id="loader" aria-label="Loading portfolio">
+    <!-- Split Cinema Shutter Curtains -->
+    <div class="ld-curtain ld-curtain--top" aria-hidden="true"></div>
+    <div class="ld-curtain ld-curtain--bottom" aria-hidden="true"></div>
+    <div class="ld-seam" aria-hidden="true"></div>
+
+    <!-- Volumetric Background, Aurora, 3D Perspective Grids & Film Grain -->
+    <div class="ld-backdrop" aria-hidden="true">
+      <div class="ld-aurora"></div>
+      <div class="ld-grid ld-grid--ceiling"></div>
+      <div class="ld-grid ld-grid--floor"></div>
+      <div class="ld-vignette"></div>
+      <div class="ld-grain"></div>
     </div>
-    <div class="loader-txt">Initializing Portfolio</div>
+
+    <!-- Real-Time 3D Canvas (Orbital Gyroscope Rings + Warp Tunnel + Octahedron) -->
+    <canvas id="loaderCanvas" aria-hidden="true"></canvas>
+
+    <!-- Viewfinder HUD Reticles & Telemetry -->
+    <div class="ld-hud" aria-hidden="true">
+      <span class="ld-corner ld-corner--tl"></span>
+      <span class="ld-corner ld-corner--tr"></span>
+      <span class="ld-corner ld-corner--bl"></span>
+      <span class="ld-corner ld-corner--br"></span>
+      <div class="ld-top-bar">
+        <span class="ld-top-tag"><span class="ld-top-dot"></span><span>PORTFOLIO // 2026</span></span>
+        <span>CAIRO · EG</span>
+      </div>
+    </div>
+
+    <!-- Center 3D Orbital Glass Rings & Kinetic Wordmark -->
+    <div class="ld-center">
+      <div class="ld-orbit-stage">
+        <div class="ld-ring-glow" aria-hidden="true"></div>
+        <div class="ld-ring ld-ring--outer" aria-hidden="true"></div>
+        <div class="ld-ring ld-ring--mid" aria-hidden="true"></div>
+        <div class="ld-ring ld-ring--inner" aria-hidden="true"></div>
+        <div class="loader-brand">
+          <div class="ld-wordmark" aria-label="NAF">
+            <span class="ld-char">N</span><span class="ld-char">A</span><span class="ld-char">F</span><span class="ld-char ld-char--dot">•</span>
+          </div>
+          <div class="ld-role-sub">FULL STACK · 3D</div>
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry Progress Deck -->
+      <div class="ld-bottom">
+        <div class="ld-counter-row">
+          <div class="ld-status" id="loaderStatus">CRAFTING DIGITAL EXPERIENCE</div>
+          <div class="loader-pct"><span id="loaderPctNum">00</span><small>%</small></div>
+        </div>
+        <div class="loader-bar">
+          <div class="loader-prog" id="lp"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skip Intro Button -->
+    <button type="button" class="ld-skip" id="ldSkip" aria-label="Skip intro">SKIP →</button>
   </div>
+  <script src="loader.js"></script>
 
   <!-- CURSOR -->
   <div class="cursor" id="cur"></div>
@@ -103,24 +164,23 @@
   </div>
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-  <!-- ═════════ HERO — Jeton-style 3D coin stack ═════════ -->
+  <!-- ═════════ HERO — Cinematic 3D Core & Interactive Showcase ═════════ -->
   <section id="hero" class="jh-hero" aria-label="Introduction">
     <div class="jh-video-wrap" id="heroVideoWrap" aria-hidden="true">
       <video class="_video-asset jh-hero-video h-full w-full object-cover"
         id="heroVideo"
         type="video/mp4"
-        width="3840"
-        height="2160"
+        width="1280"
+        height="720"
         loop
         muted
         autoplay
         playsinline="true"
-        poster="assets/videos/hero-poster.jpg"
+        poster="assets/videos/hero-cinematic-v3-poster.jpg"
         preload="auto"
         data-media="video"
         data-intersecting="true">
-        <source src="assets/videos/hero-mobile.mp4#t=0.01" type="video/mp4">
-        <source src="https://d2xn6tai5u6yqd.cloudfront.net/splash/individual/landing-homepage-mobile/landing-homepage-mobile-639267853133338014.mp4#t=0.01" type="video/mp4">
+        <source src="assets/videos/hero-cinematic-v3.mp4" type="video/mp4">
       </video>
     </div>
     <div class="jh-canvas" id="hero3d" aria-hidden="true"></div>
@@ -128,7 +188,7 @@
     <div class="jh-grain" aria-hidden="true"></div>
 
     <div class="jh-inner">
-      <!-- LEFT: giant headline -->
+      <!-- LEFT: clean unobstructed keynote typography & stats -->
       <div class="jh-left">
         <div class="jh-badge">
           <span class="pulse-dot"></span>
@@ -142,15 +202,6 @@
 
         <p class="jh-role"><span id="typedRole"></span><span class="typed-cursor">|</span></p>
 
-        <div class="jh-actions">
-          <a href="#projects" class="jh-btn jh-btn--white jh-btn--star"><i class="fas fa-star star-pulse-icon"></i><span data-i18n="hero_btn_projects">Explore Featured Projects</span></a>
-          <a href="#contact" class="jh-btn jh-btn--glass"><i class="fas fa-paper-plane"></i><span data-i18n="hero_btn_hire">Hire Me</span></a>
-          <a href="mailto:nancyabdo857@gmail.com" class="jh-btn jh-btn--glass"><i class="fas fa-envelope"></i><span data-i18n="hero_btn_email">Email Me</span></a>
-        </div>
-      </div>
-
-      <!-- RIGHT: tagline, description, store-style badges, stats -->
-      <div class="jh-right">
         <p class="jh-tagline" data-i18n="hero_tagline">Single developer for all your web &amp; software needs.</p>
 
         <p class="jh-desc" data-i18n="hero_desc">
@@ -159,35 +210,48 @@
           back-ends and AI-powered features.
         </p>
 
-        <div class="jh-badges">
-          <a href="https://github.com/nancy-abduallh" target="_blank" rel="noopener" class="jh-store">
-            <i class="fab fa-github"></i>
-            <span><small>EXPLORE REPOSITORIES</small><strong>GitHub Profile</strong></span>
-          </a>
-          <a href="#projects" class="jh-store">
-            <i class="fas fa-laptop-code"></i>
-            <span><small>PRODUCTION BUILDS</small><strong>Featured Apps</strong></span>
-          </a>
+        <div class="jh-actions">
+          <a href="#projects" class="jh-btn jh-btn--white jh-btn--star"><i class="fas fa-star star-pulse-icon"></i><span data-i18n="hero_btn_projects">Explore Featured Projects</span></a>
+          <a href="#contact" class="jh-btn jh-btn--glass"><i class="fas fa-paper-plane"></i><span data-i18n="hero_btn_hire">Hire Me</span></a>
+          <a href="mailto:nancyabdo857@gmail.com" class="jh-btn jh-btn--glass"><i class="fas fa-envelope"></i><span data-i18n="hero_btn_email">Email Me</span></a>
         </div>
 
-        <div class="jh-stats">
-          <div class="jh-stat">
-            <div class="stat-num" data-count="3" data-suffix="+">0</div>
-            <div class="jh-stat-lbl" data-i18n="stat_years_lbl">Years Exp.</div>
+        <div class="jh-meta-row">
+          <div class="jh-stats">
+            <div class="jh-stat">
+              <div class="stat-num" data-count="3" data-suffix="+">0</div>
+              <div class="jh-stat-lbl" data-i18n="stat_years_lbl">Years Exp.</div>
+            </div>
+            <div class="jh-stat">
+              <div class="stat-num" data-count="12" data-suffix="+">0</div>
+              <div class="jh-stat-lbl" data-i18n="stat_projects_lbl">Projects</div>
+            </div>
+            <div class="jh-stat">
+              <div class="stat-num">3.68</div>
+              <div class="jh-stat-lbl" data-i18n="stat_gpa_lbl">GPA / 4.0</div>
+            </div>
+            <div class="jh-stat">
+              <div class="stat-num">A+</div>
+              <div class="jh-stat-lbl" data-i18n="stat_grade_lbl">Top Grade</div>
+            </div>
           </div>
-          <div class="jh-stat">
-            <div class="stat-num" data-count="12" data-suffix="+">0</div>
-            <div class="jh-stat-lbl" data-i18n="stat_projects_lbl">Projects</div>
-          </div>
-          <div class="jh-stat">
-            <div class="stat-num">3.68</div>
-            <div class="jh-stat-lbl" data-i18n="stat_gpa_lbl">GPA / 4.0</div>
-          </div>
-          <div class="jh-stat">
-            <div class="stat-num">A+</div>
-            <div class="jh-stat-lbl" data-i18n="stat_grade_lbl">Top Grade</div>
+
+          <div class="jh-badges">
+            <a href="https://github.com/nancy-abduallh" target="_blank" rel="noopener" class="jh-store">
+              <i class="fab fa-github"></i>
+              <span><small>EXPLORE REPOS</small><strong>GitHub</strong></span>
+            </a>
+            <a href="#projects" class="jh-store">
+              <i class="fas fa-laptop-code"></i>
+              <span><small>PRODUCTION</small><strong>Featured Apps</strong></span>
+            </a>
           </div>
         </div>
+      </div>
+
+      <!-- RIGHT: open unobstructed interactive 3D video showcase stage -->
+      <div class="jh-right hs-open-stage" id="heroShowcaseStage" aria-label="Interactive 3D showcase">
+        <div class="hs-stage-viewport" id="heroStageViewport"></div>
       </div>
     </div>
 
@@ -1255,9 +1319,15 @@
   </div>
 
   <!-- SCRIPTS — NOTE: filenames now match the repo exactly (capital H / T) -->
+  <script src="assets/vendor/motion.js" defer></script>
   <script src="script.js" defer></script>
   <script src="Hero3d.js" defer></script>
   <script src="Tilt3d.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="coverflow.js" defer></script>
+  <script src="cinematic.js" defer></script>
+  <script src="skills-helix.js" defer></script>
+  <script src="hero-stage.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LM8G59D1TD"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

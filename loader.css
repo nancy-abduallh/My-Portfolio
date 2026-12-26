@@ -1,0 +1,651 @@
+/* ══════════════════════════════════════════════════════════════
+   loader.css — Cinematic 3D Opening Sequence
+   · Deep volumetric coral/ink-roast backdrop + film grain
+   · Dual CSS 3D perspective architectural tunnel grids
+   · Real-time 3D canvas (orbital gyroscope rings + warp tunnel)
+   · Rotating 3D glass halo rings framing kinetic `NAF•` monolith
+   · Viewfinder corner reticles + telemetry + giant tabular counter
+   · Glowing coral split-shutter curtain exit revealing the Hero
+   ══════════════════════════════════════════════════════════════ */
+
+/* Lock scroll cleanly while loader covers screen */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden !important;
+}
+
+/* Pause hero entry animations until curtain opens */
+html.is-loading #hero .jh-badge,
+html.is-loading #hero .jh-line > span,
+html.is-loading #hero .jh-role,
+html.is-loading #hero .jh-actions,
+html.is-loading #hero .jh-tagline,
+html.is-loading #hero .jh-desc,
+html.is-loading #hero .jh-badges,
+html.is-loading #hero .jh-stats,
+html.is-loading #hero .jh-scroll {
+  animation-play-state: paused !important;
+}
+
+/* ── Root Loader Overlay ───────────────────────────────────── */
+#loader {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9998 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+  perspective: 1200px;
+  isolation: isolate;
+  transition: visibility 0s linear 1.05s !important;
+}
+
+#loader.hide {
+  pointer-events: none !important;
+  visibility: hidden !important;
+  opacity: 1 !important; /* curtains handle visual exit */
+}
+
+/* ── Split Cinema Shutter Curtains (Top & Bottom) ──────────── */
+.ld-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  z-index: 0;
+  background:
+    radial-gradient(85% 95% at 50% 100%, rgba(247, 59, 32, 0.22) 0%, rgba(110, 14, 6, 0.14) 45%, transparent 78%),
+    linear-gradient(180deg, #100201 0%, #1b0503 100%);
+  transition: transform 0.92s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.ld-curtain--top {
+  top: 0;
+  border-bottom: 1px solid rgba(247, 59, 32, 0);
+}
+
+.ld-curtain--bottom {
+  bottom: 0;
+  background:
+    radial-gradient(85% 95% at 50% 0%, rgba(247, 59, 32, 0.22) 0%, rgba(110, 14, 6, 0.14) 45%, transparent 78%),
+    linear-gradient(0deg, #0d0101 0%, #190402 100%);
+  border-top: 1px solid rgba(247, 59, 32, 0);
+}
+
+#loader.is-splitting .ld-curtain--top {
+  transform: translate3d(0, -104%, 0);
+  border-bottom-color: rgba(255, 130, 92, 0.9);
+  box-shadow: 0 18px 60px rgba(247, 59, 32, 0.45);
+}
+
+#loader.is-splitting .ld-curtain--bottom {
+  transform: translate3d(0, 104%, 0);
+  border-top-color: rgba(255, 130, 92, 0.9);
+  box-shadow: 0 -18px 60px rgba(247, 59, 32, 0.45);
+}
+
+/* Luminous seam flash right as curtains crack open */
+.ld-seam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  transform: translate(-50%, -50%) scaleX(0);
+  background: linear-gradient(90deg, transparent 0%, #f73b20 18%, #ffd27d 50%, #f73b20 82%, transparent 100%);
+  box-shadow: 0 0 28px 4px rgba(247, 59, 32, 0.95), 0 0 60px 10px rgba(255, 159, 67, 0.45);
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
+}
+
+#loader.is-warping .ld-seam {
+  transform: translate(-50%, -50%) scaleX(1);
+  opacity: 1;
+}
+
+#loader.is-splitting .ld-seam {
+  transform: translate(-50%, -50%) scaleX(1.1);
+  opacity: 0;
+  transition: opacity 0.45s ease 0.08s, transform 0.5s ease;
+}
+
+/* ── Volumetric Aurora Rays & Film Grain ───────────────────── */
+.ld-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.55s ease;
+}
+
+#loader.is-splitting .ld-backdrop {
+  opacity: 0;
+}
+
+.ld-aurora {
+  position: absolute;
+  inset: -35%;
+  background:
+    conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      rgba(247, 59, 32, 0.16) 42deg,
+      transparent 98deg,
+      rgba(255, 178, 92, 0.1) 172deg,
+      transparent 235deg,
+      rgba(247, 59, 32, 0.12) 300deg,
+      transparent 360deg
+    );
+  filter: blur(48px);
+  animation: ldAuroraSpin 14s linear infinite;
+}
+
+.ld-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 18%, rgba(12, 2, 1, 0.52) 68%, rgba(6, 1, 1, 0.92) 100%);
+}
+
+.ld-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .85 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ── 3D Perspective Architectural Tunnel Grids (Floor & Ceiling) */
+.ld-grid {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  height: 55vh;
+  background-image:
+    linear-gradient(rgba(247, 59, 32, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 59, 32, 0.18) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.ld-grid--floor {
+  bottom: -6vh;
+  transform-origin: center bottom;
+  transform: perspective(560px) rotateX(74deg);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+          mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  animation: ldGridMove 2.2s linear infinite;
+}
+
+.ld-grid--ceiling {
+  top: -6vh;
+  transform-origin: center top;
+  transform: perspective(560px) rotateX(-74deg);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.22) 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.22) 55%, transparent 100%);
+  animation: ldGridMove 2.2s linear infinite;
+  opacity: 0.32;
+}
+
+/* ── Real-Time 3D Canvas (Orbital Gyroscope + Warp Tunnel) ── */
+#loaderCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#loader.is-splitting #loaderCanvas {
+  opacity: 0;
+  transform: scale(1.18);
+}
+
+/* ── Center 3D Sculpture & Kinetic Monogram Stage ──────────── */
+.ld-center {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.65s cubic-bezier(0.7, 0, 0.3, 1),
+    opacity 0.45s ease,
+    filter 0.5s ease;
+}
+
+#loader.is-warping .ld-center {
+  transform: translate3d(0, 0, 180px) scale(1.08);
+}
+
+#loader.is-splitting .ld-center {
+  transform: translate3d(0, 0, 320px) scale(1.26);
+  opacity: 0;
+  filter: blur(12px);
+}
+
+/* Layered 3D orbital glass halo rings framing the logo */
+.ld-orbit-stage {
+  position: relative;
+  width: clamp(220px, 32vw, 320px);
+  height: clamp(220px, 32vw, 320px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.ld-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ld-ring--outer {
+  inset: 0;
+  border-color: rgba(247, 59, 32, 0.4);
+  border-top-color: #ffd27d;
+  border-right-color: transparent;
+  box-shadow: 0 0 28px rgba(247, 59, 32, 0.18), inset 0 0 24px rgba(247, 59, 32, 0.1);
+  transform: rotateX(68deg) rotateY(-12deg);
+  animation: ldRingSpinA 5.5s linear infinite;
+}
+
+.ld-ring--mid {
+  inset: 20px;
+  border-color: rgba(255, 255, 255, 0.22);
+  border-bottom-color: #f73b20;
+  border-left-color: transparent;
+  transform: rotateX(62deg) rotateY(28deg);
+  animation: ldRingSpinB 4.2s linear infinite reverse;
+}
+
+.ld-ring--inner {
+  inset: 42px;
+  border: 1.5px dashed rgba(255, 168, 120, 0.48);
+  animation: ldRingSpinFlat 14s linear infinite;
+}
+
+.ld-ring-glow {
+  position: absolute;
+  inset: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 59, 32, 0.34) 0%, rgba(255, 140, 66, 0.12) 48%, transparent 74%);
+  filter: blur(18px);
+  animation: ldCorePulse 2.6s ease-in-out infinite;
+}
+
+/* Kinetic 3D Wordmark `NAF•` */
+.loader-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  z-index: 4;
+}
+
+.ld-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.08em;
+  overflow: hidden;
+  padding: 0.1em 0.15em;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3rem, 7.2vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow:
+    0 12px 42px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(247, 59, 32, 0.42);
+}
+
+.ld-char {
+  display: inline-block;
+  transform: translate3d(0, 120%, -60px) rotateX(-55deg);
+  opacity: 0;
+  animation: ldCharRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ld-char:nth-child(1) { animation-delay: 0.08s; }
+.ld-char:nth-child(2) { animation-delay: 0.17s; }
+.ld-char:nth-child(3) { animation-delay: 0.26s; }
+.ld-char--dot {
+  color: #f73b20;
+  text-shadow: 0 0 24px rgba(247, 59, 32, 0.95);
+  animation: ldCharRise 0.8s cubic-bezier(0.22, 1.45, 0.36, 1) 0.36s forwards, ldDotBlink 1.5s ease-in-out 1.1s infinite;
+}
+
+.ld-role-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 214, 0.72);
+  opacity: 0;
+  animation: ldFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+
+[lang="ar"] .ld-role-sub {
+  font-family: 'Cairo', sans-serif;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+/* ── Viewfinder Corner Reticles & Top Telemetry ────────────── */
+.ld-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  padding: clamp(1rem, 3.2vw, 2.2rem);
+  transition: opacity 0.4s ease;
+}
+
+#loader.is-splitting .ld-hud {
+  opacity: 0;
+}
+
+.ld-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(255, 162, 130, 0.48);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0;
+  animation: ldFadeIn 0.6s ease 0.12s forwards;
+}
+
+.ld-corner--tl { top: clamp(1rem, 2.8vw, 2rem); left: clamp(1rem, 2.8vw, 2rem); border-top-width: 1.5px; border-left-width: 1.5px; }
+.ld-corner--tr { top: clamp(1rem, 2.8vw, 2rem); right: clamp(1rem, 2.8vw, 2rem); border-top-width: 1.5px; border-right-width: 1.5px; }
+.ld-corner--bl { bottom: clamp(1rem, 2.8vw, 2rem); left: clamp(1rem, 2.8vw, 2rem); border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.ld-corner--br { bottom: clamp(1rem, 2.8vw, 2rem); right: clamp(1rem, 2.8vw, 2rem); border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.ld-top-bar {
+  position: absolute;
+  top: clamp(1.35rem, 3.2vw, 2.35rem);
+  left: clamp(2.4rem, 4.8vw, 3.6rem);
+  right: clamp(2.4rem, 4.8vw, 3.6rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 214, 0.56);
+  opacity: 0;
+  animation: ldFadeIn 0.7s ease 0.2s forwards;
+}
+
+.ld-top-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ld-top-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f73b20;
+  box-shadow: 0 0 8px #f73b20;
+  animation: ldDotBlink 1.3s ease-in-out infinite;
+}
+
+/* ── Bottom Telemetry Progress Deck ────────────────────────── */
+.ld-bottom {
+  position: relative;
+  z-index: 4;
+  width: min(440px, 84vw);
+  margin-top: clamp(1rem, 2.5vh, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+#loader.is-splitting .ld-bottom {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.ld-counter-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ld-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 214, 0.72);
+  padding-bottom: 0.3rem;
+  transition: opacity 0.25s ease;
+}
+
+[lang="ar"] .ld-status {
+  font-family: 'Cairo', sans-serif;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+.loader-pct {
+  font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem) !important;
+  font-weight: 700 !important;
+  line-height: 0.92 !important;
+  letter-spacing: -0.04em !important;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 10%, #ffb09c 68%, #f73b20 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.loader-pct small {
+  font-size: 0.42em;
+  font-weight: 600;
+  margin-inline-start: 0.12em;
+  opacity: 0.85;
+}
+
+.loader-bar {
+  position: relative !important;
+  width: 100% !important;
+  height: 3px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 9999px !important;
+  overflow: visible !important;
+}
+
+.loader-prog {
+  position: relative !important;
+  height: 100% !important;
+  width: 0%;
+  border-radius: 9999px !important;
+  background: linear-gradient(90deg, #f73b20 0%, #ff7a45 55%, #ffd27d 100%) !important;
+  box-shadow: 0 0 18px rgba(247, 59, 32, 0.85), 0 0 6px rgba(255, 210, 125, 0.65) !important;
+  transition: width 0.06s linear !important;
+}
+
+/* Luminous spark riding tip of progress bar */
+.loader-prog::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #fff6dc;
+  box-shadow: 0 0 14px 4px rgba(255, 160, 82, 0.95), 0 0 28px 6px rgba(247, 59, 32, 0.7);
+}
+
+[dir="rtl"] .loader-prog::after {
+  right: auto;
+  left: -4px;
+}
+
+/* Skip Intro button (bottom corner, interactive) */
+.ld-skip {
+  position: fixed;
+  bottom: clamp(1.35rem, 3.2vw, 2.3rem);
+  inset-inline-end: clamp(2.4rem, 4.8vw, 3.6rem);
+  z-index: 5;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 237, 234, 0.82);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.44rem 0.9rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.35s ease;
+}
+
+.ld-skip:hover {
+  background: #f73b20;
+  border-color: #f73b20;
+  color: #ffffff;
+}
+
+#loader.is-splitting .ld-skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes ldAuroraSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ldGridMove {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 64px, 0 0; }
+}
+
+@keyframes ldRingSpinA {
+  from { transform: rotateX(68deg) rotateY(-12deg) rotateZ(0deg); }
+  to   { transform: rotateX(68deg) rotateY(-12deg) rotateZ(360deg); }
+}
+
+@keyframes ldRingSpinB {
+  from { transform: rotateX(62deg) rotateY(28deg) rotateZ(0deg); }
+  to   { transform: rotateX(62deg) rotateY(28deg) rotateZ(360deg); }
+}
+
+@keyframes ldRingSpinFlat {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ldCorePulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.72; }
+  50%      { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes ldCharRise {
+  to {
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ldDotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.78); }
+}
+
+@keyframes ldFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ldFadeIn {
+  to { opacity: 1; }
+}
+
+/* ── Mobile Polish ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .ld-orbit-stage {
+    width: 196px;
+    height: 196px;
+  }
+  .ld-ring--mid { inset: 16px; }
+  .ld-ring--inner { inset: 34px; }
+  .ld-top-bar {
+    left: 2.15rem;
+    right: 2.15rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+  }
+  .ld-skip {
+    bottom: 1.5rem;
+    inset-inline-end: 50%;
+    transform: translateX(50%);
+  }
+  [dir="rtl"] .ld-skip {
+    transform: translateX(-50%);
+  }
+  .ld-bottom {
+    margin-bottom: 2.2rem;
+  }
+}
+
+/* ── Accessibility: Reduced Motion ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ld-aurora,
+  .ld-grid--floor,
+  .ld-grid--ceiling,
+  .ld-ring--outer,
+  .ld-ring--mid,
+  .ld-ring--inner,
+  .ld-ring-glow,
+  .ld-top-dot,
+  .ld-char--dot {
+    animation: none !important;
+  }
+  .ld-char,
+  .ld-role-sub,
+  .ld-corner,
+  .ld-top-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  #loaderCanvas {
+    display: none !important;
+  }
+}

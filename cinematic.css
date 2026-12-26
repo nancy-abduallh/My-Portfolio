@@ -1,0 +1,712 @@
+/* ══════════════════════════════════════════════════════════════
+   cinematic.css — Award-Worthy Cinematic Effects Across Every Section
+   · Parallax giant watermarks, scanning light beams, radar sonar rings
+   · Holographic profile monolith, plasma-tipped timeline, bento tags
+   · Film-shutter gallery reveals, verified credentials vault, finale
+   · Refined floating bottom capsule (never obscures project dock!)
+   · Full Light & Dark modes, LTR & RTL Arabic, & Mobile tuned
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1. SHARED GIANT PARALLAX WATERMARKS ───────────────────── */
+.cx-watermark {
+  position: absolute;
+  top: clamp(1.8rem, 4vw, 3.6rem);
+  inset-inline-start: 50%;
+  transform: translate3d(-50%, 0, 0);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: clamp(4.2rem, 15vw, 13.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(247, 59, 32, 0.11);
+  opacity: 0.72;
+  will-change: transform;
+}
+
+[dir="rtl"] .cx-watermark {
+  inset-inline-start: auto;
+  right: 50%;
+  transform: translate3d(50%, 0, 0);
+}
+
+[data-theme="dark"] .cx-watermark {
+  -webkit-text-stroke: 1px rgba(255, 118, 92, 0.15);
+  opacity: 0.8;
+}
+
+#projects .cx-watermark {
+  -webkit-text-stroke: 1px rgba(255, 118, 92, 0.11);
+  opacity: 0.52;
+}
+
+#about .container,
+#skills .container,
+#experience .container,
+#projects .container,
+#gallery .container,
+#education .container,
+#contact .container,
+footer .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ensure watermarks never create horizontal overflow */
+#about, #skills, #experience, #projects, #gallery, #education, #contact, footer {
+  overflow-x: clip;
+}
+
+/* ── 2. HERO ENHANCEMENTS ──────────────────────────────────── */
+#hero .jh-right {
+  will-change: transform;
+}
+
+#hero .jh-stat {
+  position: relative;
+  padding-inline-end: 0.5rem;
+}
+
+#hero .jh-stat .stat-num {
+  text-shadow: 0 4px 28px rgba(255, 210, 140, 0.25);
+}
+
+#hero .jh-badge {
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* Subtle scan line glinting across the Hero video */
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  background-size: 100% 180px;
+  animation: cxHeroScan 9s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+/* ── 3. TECH MARQUEE — LUXURY TICKER UPGRADE ───────────────── */
+.tech-marquee {
+  position: relative;
+  box-shadow: 0 10px 34px rgba(54, 8, 2, 0.05);
+}
+
+.tech-marquee::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(247, 59, 32, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: fxGradientSlide 8s linear infinite;
+  pointer-events: none;
+}
+
+.marquee-track span {
+  position: relative;
+  cursor: default;
+}
+
+.marquee-track span:hover {
+  color: #f73b20 !important;
+  text-shadow: 0 0 18px rgba(247, 59, 32, 0.42);
+}
+
+.marquee-track i {
+  display: inline-block;
+  animation: cxStarSpin 10s linear infinite;
+}
+
+/* ── 4. ABOUT — HOLOGRAPHIC PROFILE MONOLITH ───────────────── */
+.about-profile-card {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(54, 8, 2, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
+}
+
+[data-theme="dark"] .about-profile-card {
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(247, 59, 32, 0.2) !important;
+}
+
+/* Animated top prismatic glass bar */
+.about-profile-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f73b20, #ff9f43, #ffd166, #ff6854, #f73b20);
+  background-size: 250% 100%;
+  animation: fxGradientSlide 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Holographic rotating conic halo behind the avatar */
+.about-avatar-wrap {
+  position: relative;
+}
+
+.about-avatar-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(247, 59, 32, 0.85),
+    rgba(255, 196, 86, 0.5),
+    transparent 45%,
+    rgba(247, 59, 32, 0.3),
+    rgba(247, 59, 32, 0.85)
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  animation: cxSpin 6.5s linear infinite;
+  pointer-events: none;
+}
+
+/* Editorial quote bar laser draw */
+.about-lead {
+  position: relative;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 3px solid rgba(247, 59, 32, 0.2);
+}
+
+.about-lead::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: -3px;
+  width: 3px;
+  background: linear-gradient(180deg, #f73b20 0%, #ff9f43 100%);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+  box-shadow: 0 0 12px rgba(247, 59, 32, 0.55);
+}
+
+.visible .about-lead::before,
+.about-lead.visible::before {
+  transform: scaleY(1);
+}
+
+/* Detail cards interactive hairline glow */
+.detail-item {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.32s ease !important;
+}
+
+.detail-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(247, 59, 32, 0.42) !important;
+  box-shadow: 0 14px 32px rgba(247, 59, 32, 0.1) !important;
+}
+
+.detail-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f73b20, transparent);
+  transform: scaleX(0);
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.detail-item:hover::after {
+  transform: scaleX(1);
+}
+
+/* ── 5. EXPERIENCE — PLASMA-TIPPED TIMELINE & CARD IGNITION ── */
+.tl-progress-bar::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: #fff4d6;
+  box-shadow:
+    0 0 14px 4px rgba(255, 138, 66, 0.95),
+    0 0 28px 8px rgba(247, 59, 32, 0.65);
+  pointer-events: none;
+}
+
+.timeline-item {
+  border-inline-start: 3px solid transparent !important;
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.88s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease,
+    box-shadow 0.42s ease !important;
+}
+
+.timeline-item.dot-lit {
+  border-inline-start-color: rgba(247, 59, 32, 0.72) !important;
+}
+
+.timeline-item:hover {
+  border-color: rgba(247, 59, 32, 0.42) !important;
+  box-shadow: 0 20px 52px rgba(247, 59, 32, 0.14), 0 4px 12px rgba(54, 8, 2, 0.05) !important;
+}
+
+[data-theme="dark"] .timeline-item:hover {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 28px rgba(247, 59, 32, 0.18) !important;
+}
+
+/* Shimmering period chip */
+.timeline-item.dot-lit .tl-period {
+  box-shadow: 0 0 18px rgba(247, 59, 32, 0.16);
+}
+
+/* ── 6. SKILLS — SCANNING DOT GRID & BENTO TAG CONSTELLATION ── */
+.cx-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px;
+  top: -180px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(247, 59, 32, 0.06) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+  animation: cxBeamSweep 8.5s ease-in-out infinite;
+}
+
+.skill-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card .skill-icon {
+  transition: transform 0.42s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease !important;
+}
+
+.skill-card:hover .skill-icon {
+  transform: translateZ(34px) scale(1.12) rotate(-6deg);
+  box-shadow: 0 10px 26px rgba(247, 59, 32, 0.35) !important;
+}
+
+.skill-card .tag {
+  transition: transform 0.3s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
+}
+
+.skill-card .tag:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+/* Corner reticle bracket gleam inside skill cards */
+.skill-card::after {
+  display: block !important;
+  content: '';
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  bottom: auto;
+  right: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 0 !important;
+  border-top: 1.5px solid rgba(247, 59, 32, 0.28);
+  border-inline-end: 1.5px solid rgba(247, 59, 32, 0.28);
+  background: none !important;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.skill-card:hover::after {
+  transform: scale(1.35);
+  border-color: #f73b20;
+}
+
+/* ── 7. GALLERY — CINEMA SHUTTER MOSAIC ────────────────────── */
+.cx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.26rem 0.85rem;
+  margin-bottom: 1rem;
+  border-radius: 9999px;
+  background: rgba(247, 59, 32, 0.08);
+  border: 1px solid rgba(247, 59, 32, 0.22);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f73b20;
+}
+
+[data-theme="dark"] .cx-eyebrow {
+  background: rgba(247, 59, 32, 0.16);
+  color: #ff9d8f;
+  border-color: rgba(247, 59, 32, 0.35);
+}
+
+.cx-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f73b20;
+  box-shadow: 0 0 8px #f73b20;
+  animation: cfPulseDot 1.6s ease-in-out infinite;
+}
+
+.gi {
+  position: relative;
+  border-radius: 18px !important;
+  clip-path: inset(12% 0 0 0 round 18px);
+  transition:
+    clip-path 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease !important;
+}
+
+.gi.visible {
+  clip-path: inset(0 0 0 0 round 18px);
+}
+
+.gi:hover {
+  border-color: rgba(247, 59, 32, 0.55) !important;
+  box-shadow: 0 22px 54px rgba(247, 59, 32, 0.18), 0 6px 18px rgba(0, 0, 0, 0.14) !important;
+}
+
+.gi img,
+.gi video {
+  transform: scale(1.09);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease !important;
+}
+
+.gi.visible img,
+.gi.visible video {
+  transform: scale(1);
+}
+
+.gi:hover img,
+.gi:hover video {
+  transform: scale(1.08);
+}
+
+/* ── 8. EDUCATION — CREDENTIALS VAULT ──────────────────────── */
+.edu-card {
+  overflow: hidden;
+}
+
+.edu-card:hover {
+  box-shadow: 0 22px 56px rgba(247, 59, 32, 0.14), 0 4px 12px rgba(54, 8, 2, 0.05) !important;
+}
+
+.edu-grade {
+  transition: transform 0.32s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.3s ease !important;
+}
+
+.edu-grade:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 18px rgba(247, 59, 32, 0.18);
+}
+
+/* Sliding certificate credential strips */
+.cert-item {
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease !important;
+}
+
+.cert-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(247, 59, 32, 0.08), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.cert-item:hover::after {
+  left: 145%;
+}
+
+.cert-item:hover .cert-icon {
+  transform: translateZ(28px) rotate(-10deg) scale(1.1);
+}
+
+/* ── 9. CONTACT — GRAND FINALE SONAR PORTAL ────────────────── */
+.cx-sonar {
+  position: absolute;
+  bottom: -220px;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cx-sonar span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 59, 32, 0.28);
+  opacity: 0;
+  animation: cxSonarPulse 5.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.cx-sonar span:nth-child(2) { animation-delay: 1.7s; }
+.cx-sonar span:nth-child(3) { animation-delay: 3.4s; }
+
+/* Luminous contact method rows */
+.c-method {
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease !important;
+}
+
+.c-method::after {
+  content: '↗';
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 1.25rem;
+  transform: translateY(-50%) translateX(-6px);
+  opacity: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f73b20;
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+[dir="rtl"] .c-method::after {
+  content: '↖';
+  transform: translateY(-50%) translateX(6px);
+}
+
+.c-method:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.c-method:hover i {
+  transform: translateZ(30px) scale(1.12);
+}
+
+/* Contact Form glass command deck */
+.contact-form {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 28px 72px rgba(54, 8, 2, 0.08),
+    0 4px 16px rgba(247, 59, 32, 0.05) !important;
+}
+
+.contact-form::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f73b20, #ff9f43, #ffd166, #f73b20);
+  background-size: 220% 100%;
+  animation: fxGradientSlide 5s linear infinite;
+  pointer-events: none;
+}
+
+.form-control {
+  transition: border-color 0.28s ease, box-shadow 0.3s ease, background 0.28s ease, transform 0.22s ease !important;
+}
+
+.form-control:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgba(247, 59, 32, 0.14), 0 8px 24px rgba(247, 59, 32, 0.1) !important;
+}
+
+/* ── 10. FOOTER — CINEMATIC CLOSING CREDITS ────────────────── */
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #f73b20 30%, #ffd166 50%, #f73b20 70%, transparent 100%);
+  box-shadow: 0 0 22px rgba(247, 59, 32, 0.7);
+}
+
+.cx-footer-mark {
+  position: absolute;
+  bottom: -0.18em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(6rem, 22vw, 18rem);
+  font-weight: 800;
+  line-height: 0.75;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.032);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+footer .soc-btn {
+  transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.25s ease, color 0.25s ease, box-shadow 0.3s ease !important;
+}
+
+footer .soc-btn:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 12px 28px rgba(247, 59, 32, 0.45) !important;
+}
+
+/* ── 11. REFINED FLOATING BOTTOM CAPSULE (Never blocks Dock!) */
+.jeton-bottom-nav {
+  bottom: 14px !important;
+}
+
+.jeton-bottom-capsule {
+  padding: 5px 8px !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 10px 30px rgba(154, 24, 6, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+.jeton-bottom-nav.is-tucked {
+  animation: none !important;
+  opacity: 0 !important;
+  transform: translateX(-50%) translateY(28px) scale(0.94) !important;
+  pointer-events: none !important;
+}
+
+/* Generous breathing room below Coverflow dock & controls */
+#projects {
+  padding-bottom: 5.5rem !important;
+}
+
+/* Update Grid project image hover pill & cursor to reflect live-link click */
+.project-card .media-wrap,
+.project-card .media-wrap img {
+  cursor: pointer !important;
+}
+
+.project-card .media-wrap::after {
+  content: "↗ Open Live";
+}
+
+[dir="rtl"] .project-card .media-wrap::after {
+  content: "↖ فتح الموقع";
+}
+
+/* ── 12. KEYFRAMES ─────────────────────────────────────────── */
+@keyframes cxHeroScan {
+  0%, 100% { background-position: 0 -200px; opacity: 0.2; }
+  50%      { background-position: 0 120%; opacity: 0.65; }
+}
+
+@keyframes cxStarSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cxSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cxBeamSweep {
+  0%   { transform: translateY(0); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(calc(100vh + 220px)); opacity: 0; }
+}
+
+@keyframes cxSonarPulse {
+  0%   { transform: scale(0.32); opacity: 0.55; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* ── 13. MOBILE & REDUCED MOTION ───────────────────────────── */
+@media (max-width: 768px) {
+  .cx-watermark {
+    font-size: clamp(3rem, 16vw, 5.2rem);
+    top: 1.4rem;
+    opacity: 0.45;
+  }
+  .cx-sonar {
+    width: 300px;
+    height: 300px;
+    bottom: -140px;
+  }
+  .gi {
+    clip-path: none !important;
+  }
+  #projects {
+    padding-bottom: 3.6rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero::after,
+  .tech-marquee::before,
+  .marquee-track i,
+  .about-profile-card::after,
+  .about-avatar-wrap::before,
+  .cx-scan-beam,
+  .cx-eyebrow-dot,
+  .cx-sonar span,
+  .contact-form::after {
+    animation: none !important;
+  }
+  .gi {
+    clip-path: none !important;
+  }
+  .gi img,
+  .gi video {
+    transform: none !important;
+  }
+  .about-lead::before {
+    transform: scaleY(1) !important;
+  }
+}

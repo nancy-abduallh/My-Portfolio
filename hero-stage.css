@@ -1,0 +1,938 @@
+/* ══════════════════════════════════════════════════════════════
+   hero-stage.css — Open Cinematic 3D Hero & Interactive Showcase
+   · Desktop (>960px): full-bleed crystal 3D video unobstructed
+     on the open right half; clean keynote typography on the left
+   · Mobile (≤960px): dedicated rounded 4:3 centered video window
+     right below Name & Role with zero cropping & live 3D rings
+   · Interactive orbiting pillar hotspots, laser beam targeting,
+     click/drag-to-orbit, shockwave bursts & Play/Pause/Speed/Mode
+     video controls dock — EN/AR (RTL) + reduced-motion ready
+   ══════════════════════════════════════════════════════════════ */
+
+#hero.jh-hero {
+  --hs-accent: #f73b20;
+  --hs-accent-2: #ffd166;
+  --hs-accent-rgb: 247, 59, 32;
+  perspective: 1400px;
+  align-items: center !important;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 72% at 70% 48%, rgba(247, 59, 32, 0.24) 0%, rgba(128, 22, 12, 0.14) 44%, transparent 72%),
+    linear-gradient(135deg, #0b0202 0%, #140403 55%, #090101 100%) !important;
+}
+
+/* ── Main Grid (Desktop: Left Typography | Right Open 3D Stage) ─ */
+#hero .jh-inner {
+  padding: clamp(5.6rem, 10.5vh, 7.2rem) var(--jh-pad-x) clamp(3.2rem, 6vh, 4.4rem) !important;
+  grid-template-columns: minmax(0, 1.02fr) minmax(380px, 0.98fr) !important;
+  align-items: center !important;
+  gap: clamp(1.5rem, 3.2vw, 3.4rem) !important;
+}
+
+/* ── LEFT COLUMN — Clean Unobstructed Keynote Stack ──────────── */
+#hero .jh-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  z-index: 4;
+}
+
+#hero .jh-badge {
+  margin-bottom: 1.05rem !important;
+}
+
+#hero .jh-title {
+  font-size: clamp(2.65rem, 5.2vw, 5.65rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.045em !important;
+}
+
+#hero .jh-role {
+  margin-top: 0.95rem !important;
+  font-size: clamp(0.98rem, 1.32vw, 1.24rem) !important;
+  color: rgba(255, 226, 206, 0.96) !important;
+}
+
+#hero .jh-tagline {
+  margin-top: 1.05rem !important;
+  max-width: 34rem;
+  font-size: clamp(1.02rem, 1.35vw, 1.24rem) !important;
+  font-weight: 600;
+  line-height: 1.3 !important;
+  color: #ffffff !important;
+  animation: jhFade 0.9s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#hero .jh-desc {
+  margin-top: 0.55rem !important;
+  max-width: 34rem;
+  font-size: 0.9rem !important;
+  line-height: 1.58 !important;
+  color: rgba(255, 232, 224, 0.78) !important;
+  animation: jhFade 0.9s 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#hero .jh-actions {
+  margin-top: 1.35rem !important;
+  gap: 0.62rem !important;
+}
+
+#hero .jh-btn {
+  padding: 0.78rem 1.22rem !important;
+  font-size: 0.88rem !important;
+}
+
+/* Inline Stats + Slim GitHub / Apps Quick Badges */
+#hero .jh-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.6rem;
+  width: 100%;
+  max-width: 38rem;
+  margin-top: 1.45rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  animation: jhFade 0.9s 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#hero .jh-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.9rem 1.45rem !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+  animation: none !important;
+}
+
+#hero .jh-stat .stat-num {
+  font-size: 1.45rem !important;
+  line-height: 1.05;
+  text-shadow: 0 4px 22px rgba(255, 198, 120, 0.24);
+}
+
+#hero .jh-stat-lbl {
+  font-size: 0.56rem !important;
+  letter-spacing: 0.11em !important;
+  color: rgba(255, 224, 214, 0.68) !important;
+}
+
+#hero .jh-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  gap: 0.52rem !important;
+  animation: none !important;
+}
+
+#hero .jh-store {
+  min-width: 0 !important;
+  padding: 0.46rem 0.78rem !important;
+  gap: 0.5rem !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#hero .jh-store i {
+  font-size: 1.05rem !important;
+}
+
+#hero .jh-store small {
+  font-size: 0.46rem !important;
+  letter-spacing: 0.08em !important;
+  opacity: 0.72;
+}
+
+#hero .jh-store strong {
+  font-size: 0.78rem !important;
+  white-space: nowrap;
+}
+
+#hero .jh-store:hover {
+  background: #ffffff !important;
+  color: #160403 !important;
+  border-color: #ffffff !important;
+}
+
+/* ── RIGHT COLUMN — COMPLETELY OPEN INTERACTIVE 3D STAGE ─────── */
+#hero .jh-right.hs-open-stage {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  max-width: 100% !important;
+  width: 100%;
+  min-height: clamp(390px, 64vh, 575px);
+  padding: 0 !important;
+  gap: 0.75rem !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible;
+  z-index: 4;
+}
+
+#hero .jh-right.hs-open-stage::before {
+  display: none !important;
+}
+
+/* Unobstructed interactive hit area framing the crystal core */
+.hs-stage-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: clamp(290px, 48vh, 450px);
+  border-radius: 22px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.hs-stage-viewport:active {
+  cursor: grabbing;
+}
+
+/* Subtle interactive corner reticle inside open stage */
+.hs-reticle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(var(--hs-accent-rgb), 0.45);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  transition: border-color 0.35s ease;
+}
+.hs-reticle--tl { top: 0; inset-inline-start: 0; border-top-width: 1.5px; border-inline-start-width: 1.5px; border-start-start-radius: 6px; }
+.hs-reticle--tr { top: 0; inset-inline-end: 0;   border-top-width: 1.5px; border-inline-end-width: 1.5px;   border-start-end-radius: 6px; }
+.hs-reticle--bl { bottom: 0; inset-inline-start: 0; border-bottom-width: 1.5px; border-inline-start-width: 1.5px; border-end-start-radius: 6px; }
+.hs-reticle--br { bottom: 0; inset-inline-end: 0;   border-bottom-width: 1.5px; border-inline-end-width: 1.5px;   border-end-end-radius: 6px; }
+
+/* Subtle interaction hint centered at top of viewport */
+.hs-hint {
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  background: rgba(14, 4, 3, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 232, 222, 0.72);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  z-index: 4;
+}
+
+.hs-hint.is-used {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-6px);
+}
+
+.hs-hint i {
+  color: var(--hs-accent-2);
+}
+
+/* ── 4 Orbiting Clickable Pillar Hotspots (Perimeter Only!) ──── */
+.hs-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hs-node {
+  position: absolute;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.46rem;
+  padding: 0.44rem 0.74rem;
+  border-radius: 9999px;
+  background: rgba(14, 4, 3, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(255, 244, 238, 0.92);
+  font-family: 'Space Grotesk', 'Cairo', 'Inter', sans-serif;
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    background 0.28s ease,
+    box-shadow 0.32s ease,
+    opacity 0.5s ease;
+  white-space: nowrap;
+}
+
+.hs-node:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(var(--node-rgb, 247, 59, 32), 0.85);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(var(--node-rgb, 247, 59, 32), 0.34);
+}
+
+.hs-node.is-active {
+  background: rgba(26, 7, 5, 0.9);
+  border-color: rgba(var(--node-rgb, 247, 59, 32), 1);
+  color: #ffffff;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.62),
+    0 0 26px rgba(var(--node-rgb, 247, 59, 32), 0.48),
+    inset 0 0 14px rgba(var(--node-rgb, 247, 59, 32), 0.16);
+}
+
+.hs-node-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--node-rgb, 247, 59, 32));
+  box-shadow: 0 0 10px rgb(var(--node-rgb, 247, 59, 32));
+  flex-shrink: 0;
+}
+
+.hs-node.is-active .hs-node-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--node-rgb, 247, 59, 32), 0.85);
+  animation: hsRingPing 1.7s ease-out infinite;
+}
+
+.hs-node-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  color: rgba(255, 224, 212, 0.58);
+}
+
+.hs-node--0 { top: 10%; inset-inline-start: 0; }
+.hs-node--1 { top: 13%; inset-inline-end: 0; }
+.hs-node--2 { bottom: 13%; inset-inline-start: 2%; }
+.hs-node--3 { bottom: 10%; inset-inline-end: 1%; }
+
+@keyframes hsRingPing {
+  0%   { transform: scale(0.75); opacity: 0.95; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+/* ── Sleek Frosted Interactive Video Control & Readout Dock ──── */
+.hs-dock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  padding: 0.82rem 1rem 0.78rem;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(18, 5, 4, 0.82) 0%, rgba(10, 3, 2, 0.76) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  z-index: 6;
+}
+
+/* Clickable live playback scrubber along the top edge */
+.hs-scrubber {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  transition: height 0.2s ease;
+}
+
+.hs-scrubber:hover {
+  height: 8px;
+}
+
+.hs-scrubber-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--hs-accent) 0%, var(--hs-accent-2) 100%);
+  box-shadow: 0 0 12px rgba(var(--hs-accent-rgb), 0.78);
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+.hs-dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.18rem;
+}
+
+.hs-readout {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.hs-readout-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--hs-accent-rgb), 0.2);
+  border: 1px solid rgba(var(--hs-accent-rgb), 0.48);
+  color: #fff;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.hs-readout-body {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.24;
+  min-width: 0;
+}
+
+.hs-readout-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hs-accent-2);
+  white-space: nowrap;
+}
+
+.hs-readout-title {
+  font-family: 'Space Grotesk', 'Cairo', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hs-readout-sub {
+  font-size: 0.69rem;
+  color: rgba(255, 228, 218, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hs-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.74rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.hs-explore-link:hover {
+  background: #ffffff;
+  color: #150403;
+  transform: translateY(-1px);
+}
+
+/* Interactive Video Controls Row */
+.hs-dock-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-top: 0.52rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.hs-ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.hs-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  height: 29px;
+  padding: 0 0.62rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 240, 232, 0.9);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
+}
+
+.hs-ctrl:hover {
+  background: rgba(var(--hs-accent-rgb), 0.24);
+  border-color: rgba(var(--hs-accent-rgb), 0.65);
+  color: #ffffff;
+}
+
+.hs-ctrl:active {
+  transform: scale(0.94);
+}
+
+.hs-ctrl--icon {
+  width: 29px;
+  padding: 0;
+}
+
+.hs-ctrl--burst {
+  background: linear-gradient(135deg, rgba(var(--hs-accent-rgb), 0.32), rgba(255, 209, 102, 0.22));
+  border-color: rgba(255, 198, 120, 0.45);
+  color: #fff6e8;
+}
+
+.hs-ctrl--burst:hover {
+  background: linear-gradient(135deg, rgba(var(--hs-accent-rgb), 0.58), rgba(255, 209, 102, 0.38));
+}
+
+.hs-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 212, 0.64);
+  white-space: nowrap;
+}
+
+.hs-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #35e58f;
+  box-shadow: 0 0 8px #35e58f;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hs-live-dot.is-paused {
+  background: #ffb347;
+  box-shadow: 0 0 8px #ffb347;
+}
+
+/* ── Live Video Rig & Interactive 3D Canvas ──────────────────── */
+#hero .jh-video-wrap {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-radius 0.3s ease, box-shadow 0.3s ease;
+}
+
+#hero .jh-hero-video {
+  transition: filter 0.45s ease, opacity 0.6s ease;
+}
+
+#heroFxCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+
+/* Dynamic accent tint glow synchronized with active pillar */
+.hs-accent-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(38% 48% at 69% 48%, rgba(var(--hs-accent-rgb), 0.18) 0%, transparent 72%);
+  transition: background 0.55s ease;
+}
+
+[dir="rtl"] .hs-accent-wash {
+  background: radial-gradient(38% 48% at 31% 48%, rgba(var(--hs-accent-rgb), 0.18) 0%, transparent 72%);
+}
+
+/* Studio mark + viewfinder ticks */
+.hs-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hs-tick {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255, 168, 128, 0.32);
+  border-style: solid;
+  border-width: 0;
+}
+.hs-tick--bl { bottom: 1.25rem; inset-inline-start: 1.25rem; border-bottom-width: 1.5px; border-inline-start-width: 1.5px; }
+.hs-tick--br { bottom: 1.25rem; inset-inline-end: 1.25rem;   border-bottom-width: 1.5px; border-inline-end-width: 1.5px; }
+
+.hs-studio-mark {
+  position: absolute;
+  bottom: 1.35rem;
+  inset-inline-end: clamp(2.6rem, 4vw, 4rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 214, 0.52);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hs-studio-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hs-accent);
+  box-shadow: 0 0 10px var(--hs-accent);
+  animation: cfPulseDot 1.6s ease-in-out infinite;
+}
+
+/* Glowing bottom seam transitioning Hero into Tech Marquee */
+#hero::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(247, 59, 32, 0.65) 28%, #ffd166 50%, rgba(247, 59, 32, 0.65) 72%, transparent 100%);
+  background-size: 200% 100%;
+  animation: fxGradientSlide 5.5s linear infinite;
+  box-shadow: 0 0 24px rgba(247, 59, 32, 0.5);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Hide floating bottom capsule cleanly while viewing Hero */
+.jeton-bottom-nav {
+  animation: none !important;
+  opacity: 0 !important;
+  transform: translateX(-50%) translateY(26px) scale(0.95) !important;
+  pointer-events: none !important;
+}
+
+.jeton-bottom-nav.show:not(.is-tucked) {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+
+/* ── Tablet & Mobile Dedicated Centered 4:3 Video Window ─────── */
+@media (max-width: 960px) {
+  #hero.jh-hero {
+    align-items: flex-start !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    background:
+      radial-gradient(95% 50% at 50% 34%, rgba(var(--hs-accent-rgb), 0.24) 0%, rgba(92, 16, 10, 0.14) 48%, transparent 78%),
+      linear-gradient(180deg, #0b0202 0%, #150403 55%, #0d0202 100%) !important;
+  }
+
+  /* On mobile, video & FX canvas lock pixel-for-pixel into the rounded 4:3 slot via CSS custom props */
+  #hero .jh-video-wrap {
+    position: absolute !important;
+    inset: auto !important;
+    top: var(--hs-vid-top, 0px) !important;
+    left: var(--hs-vid-left, 0px) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: var(--hs-vid-w, 0px) !important;
+    height: var(--hs-vid-h, 0px) !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(var(--hs-accent-rgb), 0.42);
+    box-shadow:
+      0 22px 58px rgba(0, 0, 0, 0.72),
+      0 0 36px rgba(var(--hs-accent-rgb), 0.18);
+    background: #0b0202;
+    overflow: hidden;
+    z-index: 1 !important;
+    transform: none !important;
+    opacity: 0 !important;
+    transition: opacity 0.25s ease, border-radius 0.3s ease, box-shadow 0.3s ease !important;
+  }
+
+  #hero.hs-mobile-ready .jh-video-wrap {
+    opacity: 1 !important;
+  }
+
+  #hero #heroFxCanvas {
+    inset: auto !important;
+    top: var(--hs-vid-top, 0px) !important;
+    left: var(--hs-vid-left, 0px) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: var(--hs-vid-w, 0px) !important;
+    height: var(--hs-vid-h, 0px) !important;
+    border-radius: 20px !important;
+    z-index: 2 !important;
+  }
+
+  #hero .jh-hero-video {
+    object-position: 50% 48% !important;
+    transform: none !important;
+  }
+
+  [dir="rtl"] #hero .jh-hero-video {
+    object-position: 50% 48% !important;
+    transform: none !important;
+  }
+
+  #hero .jh-shade,
+  .hs-accent-wash,
+  .hs-hud,
+  .hs-studio-mark,
+  #hero .jh-scroll {
+    display: none !important;
+  }
+
+  /* Single-column Apple product launch rhythm */
+  #hero .jh-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 4.85rem clamp(1rem, 4vw, 1.5rem) 2.5rem !important;
+    gap: 0.65rem !important;
+    width: 100%;
+    z-index: 3;
+  }
+
+  #hero .jh-left {
+    display: contents !important;
+  }
+
+  #hero .jh-badge {
+    order: 1;
+    align-self: flex-start;
+    margin-bottom: 0.1rem !important;
+    font-size: 0.72rem !important;
+    padding: 0.38rem 0.78rem !important;
+  }
+
+  #hero .jh-title {
+    order: 2;
+    font-size: clamp(2.15rem, 9.2vw, 3.35rem) !important;
+    line-height: 0.98 !important;
+  }
+
+  #hero .jh-role {
+    order: 3;
+    margin-top: 0.05rem !important;
+    min-height: 1.4em;
+    font-size: 0.95rem !important;
+  }
+
+  /* Dedicated rounded 4:3 video + interactive hotspots + controls dock! */
+  #hero .jh-right.hs-open-stage {
+    order: 4;
+    min-height: 0 !important;
+    margin-top: 0.35rem;
+    gap: 0.65rem !important;
+  }
+
+  .hs-stage-viewport {
+    flex: 0 0 auto;
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(10, 2, 2, 0.05);
+  }
+
+  .hs-reticle {
+    width: 13px;
+    height: 13px;
+  }
+  .hs-reticle--tl { top: 8px; inset-inline-start: 8px; }
+  .hs-reticle--tr { top: 8px; inset-inline-end: 8px; }
+  .hs-reticle--bl { bottom: 8px; inset-inline-start: 8px; }
+  .hs-reticle--br { bottom: 8px; inset-inline-end: 8px; }
+
+  .hs-hint {
+    top: auto;
+    bottom: 0.58rem;
+    font-size: 0.5rem;
+    padding: 0.24rem 0.6rem;
+  }
+
+  /* Move 4 hotspot nodes cleanly BELOW the video frame on phones so 100% of crystal is clear! */
+  .hs-nodes {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.42rem;
+    pointer-events: auto;
+  }
+
+  .hs-node {
+    position: static !important;
+    justify-content: flex-start;
+    padding: 0.44rem 0.62rem;
+    border-radius: 11px;
+    font-size: 0.66rem;
+    overflow: hidden;
+  }
+
+  .hs-node span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hs-dock {
+    padding: 0.68rem 0.78rem 0.68rem;
+    border-radius: 16px;
+    gap: 0.5rem;
+  }
+
+  .hs-readout-title {
+    font-size: 0.8rem;
+    white-space: normal;
+    line-height: 1.18;
+  }
+
+  .hs-readout-sub {
+    font-size: 0.61rem;
+    white-space: normal;
+    line-height: 1.28;
+  }
+
+  .hs-explore-link {
+    padding: 0.34rem 0.62rem;
+    font-size: 0.64rem;
+  }
+
+  .hs-live-status {
+    display: none;
+  }
+
+  .hs-dock-controls {
+    justify-content: flex-start;
+  }
+
+  .hs-ctrl-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hs-ctrl {
+    flex: 1 1 auto;
+    height: 32px;
+    font-size: 0.58rem;
+  }
+
+  .hs-ctrl--icon {
+    flex: 0 0 36px;
+    width: 36px;
+  }
+
+  #hero .jh-tagline {
+    order: 5;
+    margin-top: 0.45rem !important;
+    font-size: 1rem !important;
+  }
+
+  #hero .jh-desc {
+    order: 6;
+    margin-top: 0 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.54 !important;
+  }
+
+  #hero .jh-actions {
+    order: 7;
+    margin-top: 0.35rem !important;
+    gap: 0.5rem !important;
+  }
+
+  #hero .jh-btn {
+    padding: 0.7rem 0.98rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  #hero .jh-meta-row {
+    order: 8;
+    margin-top: 0.45rem !important;
+    padding-top: 0.85rem !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+
+  #hero .jh-badges {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #hero .jh-title {
+    font-size: 1.98rem !important;
+  }
+  .hs-node {
+    font-size: 0.6rem;
+    padding: 0.4rem 0.5rem;
+  }
+  #hero .jh-badges {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-studio-dot,
+  .hs-node-dot::after,
+  #hero::before {
+    animation: none !important;
+  }
+  #heroFxCanvas {
+    display: none !important;
+  }
+}
