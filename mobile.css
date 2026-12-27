@@ -735,7 +735,7 @@ html, body { overflow-x: clip; }
   .whatsapp-btn { bottom: calc(0.75rem + 44px + env(safe-area-inset-bottom, 0px)) !important; }
   .back-top     { bottom: calc(0.75rem + 88px + env(safe-area-inset-bottom, 0px)) !important; }
   .tl-period    { font-size: 0.65rem !important; }
-  .cf-card      { width: min(76vw, 258px) !important; height: 242px !important; }
+  .cf-stage.mode-coverflow .cf-card { width: min(72vw, 244px) !important; height: 224px !important; }
   .sk-plate     { width: min(80vw, 260px) !important; min-height: 262px !important; }
 }
 
@@ -874,7 +874,7 @@ html, body { overflow-x: clip; }
     margin-left: 0 !important;
     margin-right: 56px !important;
   }
-  .cf-card {
+  .cf-stage.mode-coverflow .cf-card {
     width: clamp(270px, 42vw, 360px) !important;
     height: clamp(260px, 34vw, 320px) !important;
   }

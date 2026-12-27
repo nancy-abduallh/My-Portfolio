@@ -512,110 +512,120 @@
         let x = 0, y = 0, z = 0, rotY = 0, rotX = 0, rotZ = 0, scale = 1, op = 1, zIdx = 100, shade = 0;
 
         if (currentMode === 'coverflow') {
-          // Matches the iconic Motion UI Coverflow layered fan!
-          const gapFirst = mobile ? stageW * 0.38 : Math.min(255, stageW * 0.215);
-          const gapStep  = mobile ? stageW * 0.145 : Math.min(92, stageW * 0.082);
+          // Iconic Motion UI Coverflow layered fan — crisp flat z-index stacking!
+          const gapFirst = mobile ? Math.min(138, stageW * 0.36) : Math.min(255, stageW * 0.215);
+          const gapStep  = mobile ? Math.min(46, stageW * 0.13) : Math.min(92, stageW * 0.082);
 
           if (absD <= 1) {
             x = d * gapFirst;
-            z = -absD * (mobile ? 95 : 135);
-            rotY = -d * (mobile ? 38 : 44);
-            scale = 1 - absD * (mobile ? 0.13 : 0.11);
-            shade = absD * 0.22;
+            z = -absD * (mobile ? 80 : 130);
+            rotY = -d * (mobile ? 34 : 44);
+            scale = 1 - absD * (mobile ? 0.14 : 0.11);
+            shade = absD * (mobile ? 0.26 : 0.22);
           } else {
             x = sign * (gapFirst + (absD - 1) * gapStep);
-            z = -(mobile ? 95 : 135) - (absD - 1) * (mobile ? 40 : 48);
-            rotY = -sign * Math.min(60, (mobile ? 38 : 44) + (absD - 1) * 4.5);
-            scale = Math.max(0.62, (mobile ? 0.87 : 0.89) - (absD - 1) * 0.055);
-            shade = Math.min(0.68, 0.22 + (absD - 1) * 0.12);
+            z = -(mobile ? 80 : 130) - (absD - 1) * (mobile ? 34 : 48);
+            rotY = -sign * Math.min(58, (mobile ? 34 : 44) + (absD - 1) * 4.5);
+            scale = Math.max(0.60, (mobile ? 0.86 : 0.89) - (absD - 1) * 0.06);
+            shade = Math.min(0.70, (mobile ? 0.26 : 0.22) + (absD - 1) * 0.13);
           }
 
-          op = absD > (mobile ? 3.5 : 5.5) ? 0 : (absD > (mobile ? 2.5 : 4.2) ? 1 - (absD - (mobile ? 2.5 : 4.2)) : 1);
-          zIdx = Math.round(200 - absD * 12);
+          op = absD > (mobile ? 3.0 : 5.5) ? 0 : (absD > (mobile ? 2.1 : 4.2) ? clamp(1 - (absD - (mobile ? 2.1 : 4.2)), 0, 1) : 1);
+          zIdx = Math.round(300 - absD * 22);
 
         } else if (currentMode === 'ring') {
-          const stepDeg = 360 / Math.max(n, 4);
+          // Exact motion.dev/ui RING — radial clock-wheel arc fanning downward!
+          const stepDeg = mobile ? 29 : 23;
+          const wheelR = mobile ? Math.max(335, stageW * 1.0) : Math.min(790, Math.max(580, stageW * 0.68));
+          const yBase = mobile ? -38 : -54;
           const angleDeg = d * stepDeg;
           const angleRad = (angleDeg * Math.PI) / 180;
-          const radius = mobile ? Math.min(250, stageW * 0.68) : Math.min(470, stageW * 0.42);
-          x = Math.sin(angleRad) * radius;
-          z = Math.cos(angleRad) * radius - radius;
-          rotY = angleDeg;
-          scale = 0.72 + ((Math.cos(angleRad) + 1) / 2) * 0.3;
-          op = clamp((Math.cos(angleRad) + 1.15) / 1.45, 0.18, 1);
-          shade = clamp((1 - Math.cos(angleRad)) * 0.38, 0, 0.68);
-          zIdx = Math.round(100 + Math.cos(angleRad) * 90);
+
+          x = Math.sin(angleRad) * wheelR;
+          y = yBase + (1 - Math.cos(angleRad)) * wheelR;
+          z = -absD * (mobile ? 26 : 36);
+          rotZ = angleDeg;
+          scale = clamp(1 - absD * (mobile ? 0.06 : 0.045), 0.72, 1.0);
+          const maxVisible = mobile ? 2.2 : 3.1;
+          op = absD > maxVisible ? 0 : (absD > maxVisible - 0.75 ? clamp((maxVisible - absD) / 0.75, 0, 1) : 1);
+          shade = clamp(absD * (mobile ? 0.16 : 0.12), 0, 0.48);
+          zIdx = Math.round(300 - absD * 24);
 
         } else if (currentMode === 'helix') {
-          const stepDeg = mobile ? 46 : 40;
+          // Exact motion.dev/ui HELIX — vertical corkscrew spiral around Y axis!
+          const stepDeg = mobile ? 68 : 66;
           const angleDeg = d * stepDeg;
           const angleRad = (angleDeg * Math.PI) / 180;
-          const radius = mobile ? Math.min(180, stageW * 0.48) : Math.min(360, stageW * 0.34);
+          const radius = mobile ? Math.min(132, stageW * 0.36) : Math.min(340, stageW * 0.295);
+          const stepY = mobile ? 56 : 62;
+          const depthCos = Math.cos(angleRad); // +1 front, -1 back
+
           x = Math.sin(angleRad) * radius;
-          z = Math.cos(angleRad) * radius - radius * 0.85;
-          y = d * (mobile ? 32 : 42);
-          rotY = angleDeg;
-          rotX = -d * 2.2;
-          scale = clamp(1 - absD * 0.08, 0.58, 1);
-          op = absD > 4.2 ? 0 : clamp(1.15 - absD * 0.18, 0.18, 1);
-          shade = clamp(absD * 0.14, 0, 0.62);
-          zIdx = Math.round(200 - absD * 14);
+          y = d * stepY;
+          z = depthCos * (mobile ? 72 : 120) - (mobile ? 72 : 120);
+          rotY = Math.sin(angleRad) * (mobile ? -20 : -24);
+          rotX = -d * (mobile ? 1.4 : 1.6);
+          const depthNorm = (depthCos + 1) / 2;
+          scale = clamp((mobile ? 0.56 : 0.62) + depthNorm * (mobile ? 0.44 : 0.38) - absD * 0.04, 0.50, 1.0);
+          const maxVisible = mobile ? 3.2 : 4.2;
+          op = absD > maxVisible ? 0 : clamp((mobile ? 0.34 : 0.36) + depthNorm * 0.64 - Math.max(0, absD - 2.3) * 0.28, 0, 1);
+          shade = clamp((1 - depthNorm) * 0.44 + absD * 0.08, 0, 0.64);
+          zIdx = Math.round(160 + depthCos * 90 - absD * 14);
 
         } else if (currentMode === 'sphere') {
           // Even Fibonacci distribution rotated by currentPos & spherePitch
           const phi = Math.acos(1 - (2 * (i + 0.5)) / n);
           const thetaBase = Math.PI * (1 + Math.sqrt(5)) * i;
           const yaw = thetaBase - (currentPos * 0.58);
-          const radius = mobile ? Math.min(155, stageW * 0.4) : Math.min(265, stageW * 0.25);
+          const radius = mobile ? Math.min(144, stageW * 0.38) : Math.min(265, stageW * 0.25);
 
           const sx = Math.sin(phi) * Math.sin(yaw);
           const sy = Math.cos(phi);
           const sz = Math.sin(phi) * Math.cos(yaw);
 
-          // Apply pitch around X
           const cp = Math.cos(spherePitch);
           const sp = Math.sin(spherePitch);
           const py = sy * cp - sz * sp;
           const pz = sy * sp + sz * cp;
 
-          x = sx * radius * 1.45;
-          y = py * radius * 0.88;
-          z = pz * radius - radius * 0.2;
+          x = sx * radius * (mobile ? 1.24 : 1.45);
+          y = py * radius * (mobile ? 0.84 : 0.88);
+          z = pz * (mobile ? 95 : 150) - 40;
           const depthNorm = (pz + 1) / 2;
-          scale = 0.58 + depthNorm * 0.48;
-          op = 0.26 + depthNorm * 0.74;
-          shade = (1 - depthNorm) * 0.58;
-          rotY = (Math.atan2(sx, pz) * 180) / Math.PI * 0.45;
-          rotX = -py * 12;
-          zIdx = Math.round(100 + pz * 95);
+          scale = (mobile ? 0.54 : 0.58) + depthNorm * (mobile ? 0.46 : 0.48);
+          op = (mobile ? 0.20 : 0.26) + depthNorm * (mobile ? 0.80 : 0.74);
+          shade = (1 - depthNorm) * 0.62;
+          rotY = (Math.atan2(sx, pz) * 180) / Math.PI * (mobile ? 0.24 : 0.36);
+          rotX = -py * (mobile ? 8 : 11);
+          zIdx = Math.round(150 + pz * 120);
 
         } else if (currentMode === 'stack') {
           if (d < -0.5) {
-            // Card dismissed cleanly to left/side
-            x = -stageW * 0.55;
+            x = -stageW * 0.58;
             y = 18;
-            z = -180;
-            rotZ = -18;
-            scale = 0.82;
+            z = -120;
+            rotZ = -16;
+            scale = 0.84;
             op = 0;
             zIdx = 20;
           } else {
             const k = Math.max(0, d);
             const rotDir = i % 2 === 0 ? 1 : -1;
-            x = k * (mobile ? 12 : 24) + (d < 0 ? d * 120 : 0);
+            x = k * (mobile ? 10 : 22) + (d < 0 ? d * 110 : 0);
             y = k * (mobile ? -6 : -10);
-            z = -k * 58;
-            rotZ = k === 0 ? 0 : rotDir * Math.min(10, k * 2.6);
+            z = -k * (mobile ? 38 : 54);
+            rotZ = k === 0 ? 0 : rotDir * Math.min(mobile ? 8.5 : 10, k * (mobile ? 2.2 : 2.6));
             scale = Math.max(0.72, 1 - k * 0.055);
-            op = k > 4.6 ? 0 : clamp(1 - k * 0.14, 0, 1);
+            op = k > (mobile ? 3.8 : 4.6) ? 0 : clamp(1 - k * (mobile ? 0.17 : 0.14), 0, 1);
             shade = Math.min(0.55, k * 0.12);
-            zIdx = Math.round(200 - k * 15);
+            zIdx = Math.round(300 - k * 25);
           }
         }
 
-        // Subtle pointer-events only for clickable front cards
+        // Per-card perspective keeps crisp 3D angles while flat track strictly obeys z-index!
+        const persp = currentMode === 'ring' ? (mobile ? 1200 : 1650) : (mobile ? 1050 : 1400);
         card.style.transform =
-          `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) ` +
+          `perspective(${persp}px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) ` +
           `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) ` +
           `scale(${scale.toFixed(3)})`;
         card.style.opacity = op.toFixed(3);
@@ -858,7 +868,10 @@
     }
 
     modeBtns.forEach(btn => {
-      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      btn.addEventListener('click', () => {
+        setMode(btn.dataset.mode);
+        btn.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      });
     });
 
     // ── Sync with existing Project Category Filter Bar ─────────
