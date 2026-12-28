@@ -178,16 +178,42 @@
 .cf-stage.mode-helix {
   height: clamp(410px, 48vw, 540px);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
-/* Exact motion.dev/ui RING: clean arc fanning downward into soft bottom clip */
+/* Soft top/bottom fade strips (zero mask-image GPU tile drops on mobile!) */
+.cf-stage.mode-helix::before,
+.cf-stage.mode-helix::after,
+.cf-stage.mode-ring::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 340;
+}
+
+.cf-stage.mode-helix::before {
+  top: 0;
+  height: 44px;
+  background: linear-gradient(180deg, #1b0604 0%, transparent 100%);
+}
+
+.cf-stage.mode-helix::after {
+  bottom: 0;
+  height: 48px;
+  background: linear-gradient(0deg, #140403 0%, transparent 100%);
+}
+
+/* Exact motion.dev/ui RING: clean arc fanning downward into soft bottom fade */
 .cf-stage.mode-ring {
   height: clamp(360px, 40vw, 470px);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+.cf-stage.mode-ring::after {
+  bottom: 0;
+  height: 54px;
+  background: linear-gradient(0deg, #140403 0%, rgba(20, 4, 3, 0.55) 45%, transparent 100%);
 }
 
 /* Pure soft radial glow (zero expensive GPU blur filter!) */
@@ -233,7 +259,7 @@
   -webkit-backface-visibility: hidden !important;
   isolation: isolate;
   cursor: pointer;
-  will-change: transform, opacity;
+  will-change: transform;
   display: flex;
   flex-direction: column;
   transition: border-color 0.32s ease, box-shadow 0.35s ease;
@@ -914,38 +940,51 @@
     letter-spacing: 0.1em;
   }
   .cf-stage {
-    height: 300px;
+    height: 288px;
   }
   .cf-stage.mode-ring {
-    height: 292px;
+    height: 274px;
   }
   .cf-stage.mode-sphere {
-    height: 355px;
+    height: 332px;
   }
   .cf-stage.mode-helix {
-    height: 410px;
+    height: 392px;
   }
   .cf-card {
-    width: min(68vw, 250px);
-    height: 232px;
-    border-radius: 16px;
+    width: min(64vw, 232px);
+    height: 214px;
+    border-radius: 15px;
+  }
+  /* Stop nested mobile GPU layer drops/flickers inside transformed 3D cards! */
+  .cf-card-star,
+  .cf-card-open-hint {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(18, 4, 3, 0.92) !important;
+  }
+  .cf-card.is-featured::after {
+    animation: none !important;
   }
   .cf-stage.mode-stack .cf-card {
-    width: min(80vw, 294px);
-    height: 256px;
+    width: min(76vw, 274px);
+    height: 240px;
   }
   .cf-stage.mode-sphere .cf-card {
-    width: 142px;
-    height: 128px;
+    width: 126px;
+    height: 112px;
   }
   .cf-stage.mode-helix .cf-card {
-    width: 168px;
-    height: 142px;
+    width: min(44vw, 158px);
+    height: 130px;
   }
   .cf-stage.mode-ring .cf-card {
-    width: min(56vw, 194px);
-    height: 176px;
+    width: min(48vw, 174px);
+    height: 162px;
   }
+  .cf-stage.mode-helix::before { height: 32px; }
+  .cf-stage.mode-helix::after { height: 34px; }
+  .cf-stage.mode-ring::after { height: 38px; }
   .cf-stage.mode-sphere .cf-card-foot,
   .cf-stage.mode-helix .cf-card-foot {
     padding: 0.42rem 0.6rem 0.48rem;

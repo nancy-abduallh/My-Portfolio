@@ -337,7 +337,7 @@
             <span class="cf-card-num">${String(i + 1).padStart(2, '0')}</span>
           </div>
           <div class="cf-card-media">
-            <img src="${p.imgSrc}" alt="${p.imgAlt || txt.title}" loading="lazy"
+            <img src="${p.imgSrc}" alt="${p.imgAlt || txt.title}" loading="eager" decoding="async"
                  onerror="this.onerror=null;this.src='https://via.placeholder.com/640x360/1a1a1a/f73b20?text=Project';" />
             ${p.featured ? `<span class="cf-card-star"><i class="fas fa-star"></i><span>${ar ? 'مميز' : 'Featured'}</span></span>` : ''}
             ${p.href && p.href !== '#' ? `<span class="cf-card-open-hint" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i><span>${ar ? 'فتح الموقع' : 'Open Live'}</span></span>` : ''}
@@ -513,41 +513,41 @@
 
         if (currentMode === 'coverflow') {
           // Iconic Motion UI Coverflow layered fan — crisp flat z-index stacking!
-          const gapFirst = mobile ? Math.min(138, stageW * 0.36) : Math.min(255, stageW * 0.215);
-          const gapStep  = mobile ? Math.min(46, stageW * 0.13) : Math.min(92, stageW * 0.082);
+          const gapFirst = mobile ? Math.min(118, stageW * 0.34) : Math.min(255, stageW * 0.215);
+          const gapStep  = mobile ? Math.min(38, stageW * 0.115) : Math.min(92, stageW * 0.082);
 
           if (absD <= 1) {
             x = d * gapFirst;
-            z = -absD * (mobile ? 80 : 130);
-            rotY = -d * (mobile ? 34 : 44);
-            scale = 1 - absD * (mobile ? 0.14 : 0.11);
-            shade = absD * (mobile ? 0.26 : 0.22);
+            z = -absD * (mobile ? 72 : 130);
+            rotY = -d * (mobile ? 30 : 44);
+            scale = 1 - absD * (mobile ? 0.15 : 0.11);
+            shade = absD * (mobile ? 0.28 : 0.22);
           } else {
             x = sign * (gapFirst + (absD - 1) * gapStep);
-            z = -(mobile ? 80 : 130) - (absD - 1) * (mobile ? 34 : 48);
-            rotY = -sign * Math.min(58, (mobile ? 34 : 44) + (absD - 1) * 4.5);
-            scale = Math.max(0.60, (mobile ? 0.86 : 0.89) - (absD - 1) * 0.06);
-            shade = Math.min(0.70, (mobile ? 0.26 : 0.22) + (absD - 1) * 0.13);
+            z = -(mobile ? 72 : 130) - (absD - 1) * (mobile ? 30 : 48);
+            rotY = -sign * Math.min(56, (mobile ? 30 : 44) + (absD - 1) * 4.5);
+            scale = Math.max(0.58, (mobile ? 0.85 : 0.89) - (absD - 1) * 0.065);
+            shade = Math.min(0.72, (mobile ? 0.28 : 0.22) + (absD - 1) * 0.14);
           }
 
-          op = absD > (mobile ? 3.0 : 5.5) ? 0 : (absD > (mobile ? 2.1 : 4.2) ? clamp(1 - (absD - (mobile ? 2.1 : 4.2)), 0, 1) : 1);
+          op = absD > (mobile ? 2.5 : 5.5) ? 0 : (absD > (mobile ? 1.8 : 4.2) ? clamp((mobile ? 2.5 : 5.5) - absD, 0, 1) : 1);
           zIdx = Math.round(300 - absD * 22);
 
         } else if (currentMode === 'ring') {
           // Exact motion.dev/ui RING — radial clock-wheel arc fanning downward!
-          const stepDeg = mobile ? 29 : 23;
-          const wheelR = mobile ? Math.max(335, stageW * 1.0) : Math.min(790, Math.max(580, stageW * 0.68));
-          const yBase = mobile ? -38 : -54;
+          const stepDeg = mobile ? 26 : 23;
+          const wheelR = mobile ? Math.max(305, stageW * 0.94) : Math.min(790, Math.max(580, stageW * 0.68));
+          const yBase = mobile ? -30 : -54;
           const angleDeg = d * stepDeg;
           const angleRad = (angleDeg * Math.PI) / 180;
 
           x = Math.sin(angleRad) * wheelR;
           y = yBase + (1 - Math.cos(angleRad)) * wheelR;
-          z = -absD * (mobile ? 26 : 36);
+          z = -absD * (mobile ? 22 : 36);
           rotZ = angleDeg;
-          scale = clamp(1 - absD * (mobile ? 0.06 : 0.045), 0.72, 1.0);
-          const maxVisible = mobile ? 2.2 : 3.1;
-          op = absD > maxVisible ? 0 : (absD > maxVisible - 0.75 ? clamp((maxVisible - absD) / 0.75, 0, 1) : 1);
+          scale = clamp(1 - absD * (mobile ? 0.07 : 0.045), 0.72, 1.0);
+          const maxVisible = mobile ? 2.15 : 3.1;
+          op = absD > maxVisible ? 0 : (absD > maxVisible - 0.65 ? clamp((maxVisible - absD) / 0.65, 0, 1) : 1);
           shade = clamp(absD * (mobile ? 0.16 : 0.12), 0, 0.48);
           zIdx = Math.round(300 - absD * 24);
 
@@ -556,19 +556,19 @@
           const stepDeg = mobile ? 68 : 66;
           const angleDeg = d * stepDeg;
           const angleRad = (angleDeg * Math.PI) / 180;
-          const radius = mobile ? Math.min(132, stageW * 0.36) : Math.min(340, stageW * 0.295);
-          const stepY = mobile ? 56 : 62;
+          const radius = mobile ? Math.min(118, stageW * 0.34) : Math.min(340, stageW * 0.295);
+          const stepY = mobile ? 52 : 62;
           const depthCos = Math.cos(angleRad); // +1 front, -1 back
 
           x = Math.sin(angleRad) * radius;
           y = d * stepY;
-          z = depthCos * (mobile ? 72 : 120) - (mobile ? 72 : 120);
-          rotY = Math.sin(angleRad) * (mobile ? -20 : -24);
-          rotX = -d * (mobile ? 1.4 : 1.6);
+          z = depthCos * (mobile ? 56 : 120) - (mobile ? 56 : 120);
+          rotY = Math.sin(angleRad) * (mobile ? -18 : -24);
+          rotX = -d * (mobile ? 1.2 : 1.6);
           const depthNorm = (depthCos + 1) / 2;
           scale = clamp((mobile ? 0.56 : 0.62) + depthNorm * (mobile ? 0.44 : 0.38) - absD * 0.04, 0.50, 1.0);
-          const maxVisible = mobile ? 3.2 : 4.2;
-          op = absD > maxVisible ? 0 : clamp((mobile ? 0.34 : 0.36) + depthNorm * 0.64 - Math.max(0, absD - 2.3) * 0.28, 0, 1);
+          const maxVisible = mobile ? 2.85 : 4.2;
+          op = absD > maxVisible ? 0 : clamp((mobile ? 0.36 : 0.36) + depthNorm * 0.64 - Math.max(0, absD - 2.0) * 0.32, 0, 1);
           shade = clamp((1 - depthNorm) * 0.44 + absD * 0.08, 0, 0.64);
           zIdx = Math.round(160 + depthCos * 90 - absD * 14);
 
@@ -577,7 +577,7 @@
           const phi = Math.acos(1 - (2 * (i + 0.5)) / n);
           const thetaBase = Math.PI * (1 + Math.sqrt(5)) * i;
           const yaw = thetaBase - (currentPos * 0.58);
-          const radius = mobile ? Math.min(144, stageW * 0.38) : Math.min(265, stageW * 0.25);
+          const radius = mobile ? Math.min(126, stageW * 0.35) : Math.min(265, stageW * 0.25);
 
           const sx = Math.sin(phi) * Math.sin(yaw);
           const sy = Math.cos(phi);
@@ -588,35 +588,46 @@
           const py = sy * cp - sz * sp;
           const pz = sy * sp + sz * cp;
 
-          x = sx * radius * (mobile ? 1.24 : 1.45);
-          y = py * radius * (mobile ? 0.84 : 0.88);
-          z = pz * (mobile ? 95 : 150) - 40;
+          x = sx * radius * (mobile ? 1.12 : 1.45);
+          y = py * radius * (mobile ? 0.86 : 0.88);
+          z = pz * (mobile ? 76 : 150) - 36;
           const depthNorm = (pz + 1) / 2;
           scale = (mobile ? 0.54 : 0.58) + depthNorm * (mobile ? 0.46 : 0.48);
-          op = (mobile ? 0.20 : 0.26) + depthNorm * (mobile ? 0.80 : 0.74);
+          op = (mobile ? 0.22 : 0.26) + depthNorm * (mobile ? 0.78 : 0.74);
           shade = (1 - depthNorm) * 0.62;
-          rotY = (Math.atan2(sx, pz) * 180) / Math.PI * (mobile ? 0.24 : 0.36);
-          rotX = -py * (mobile ? 8 : 11);
+          rotY = (Math.atan2(sx, pz) * 180) / Math.PI * (mobile ? 0.20 : 0.36);
+          rotX = -py * (mobile ? 7 : 11);
           zIdx = Math.round(150 + pz * 120);
 
         } else if (currentMode === 'stack') {
-          if (d < -0.5) {
+          if (d < -0.95) {
             x = -stageW * 0.58;
-            y = 18;
-            z = -120;
-            rotZ = -16;
+            y = 14;
+            z = -100;
+            rotZ = -14;
             scale = 0.84;
             op = 0;
             zIdx = 20;
+          } else if (d < 0) {
+            // Smooth exit fade when swiping top card off left (no sudden vanish pop!)
+            const exit = Math.min(1, -d);
+            x = d * (mobile ? 160 : 210);
+            y = exit * 12;
+            z = -exit * 60;
+            rotZ = d * 12;
+            scale = 1 - exit * 0.1;
+            op = clamp(1 - exit * 1.1, 0, 1);
+            shade = exit * 0.35;
+            zIdx = 310;
           } else {
-            const k = Math.max(0, d);
+            const k = d;
             const rotDir = i % 2 === 0 ? 1 : -1;
-            x = k * (mobile ? 10 : 22) + (d < 0 ? d * 110 : 0);
-            y = k * (mobile ? -6 : -10);
-            z = -k * (mobile ? 38 : 54);
-            rotZ = k === 0 ? 0 : rotDir * Math.min(mobile ? 8.5 : 10, k * (mobile ? 2.2 : 2.6));
+            x = k * (mobile ? 9 : 22);
+            y = k * (mobile ? -5 : -10);
+            z = -k * (mobile ? 34 : 54);
+            rotZ = k === 0 ? 0 : rotDir * Math.min(mobile ? 7.5 : 10, k * (mobile ? 2.0 : 2.6));
             scale = Math.max(0.72, 1 - k * 0.055);
-            op = k > (mobile ? 3.8 : 4.6) ? 0 : clamp(1 - k * (mobile ? 0.17 : 0.14), 0, 1);
+            op = k > (mobile ? 3.5 : 4.6) ? 0 : clamp(1 - k * (mobile ? 0.18 : 0.14), 0, 1);
             shade = Math.min(0.55, k * 0.12);
             zIdx = Math.round(300 - k * 25);
           }
@@ -629,6 +640,7 @@
           `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) ` +
           `scale(${scale.toFixed(3)})`;
         card.style.opacity = op.toFixed(3);
+        card.style.visibility = op <= 0.01 ? 'hidden' : 'visible';
         card.style.zIndex = String(zIdx);
         card.style.setProperty('--cf-shade', shade.toFixed(3));
         card.style.pointerEvents = op > 0.15 ? 'auto' : 'none';
@@ -688,15 +700,17 @@
       }
     }
 
-    // Pointer Drag / Touch Swipe (NEVER steal click from child cards!)
+    // Pointer Drag / Touch Swipe (direction-locked so vertical mobile scroll NEVER glitches cards!)
     let pointerCaptured = false;
     let activePointerId = null;
+    let gestureAxis = '';
 
     stage.addEventListener('pointerdown', (e) => {
       if (currentMode === 'grid') return;
       if (e.target.closest('button, a')) return;
       isDragging = true;
       pointerCaptured = false;
+      gestureAxis = '';
       activePointerId = e.pointerId;
       dragMoved = 0;
       dragStartX = e.clientX;
@@ -707,7 +721,6 @@
       dragStartPos = currentPos;
       dragStartPitch = targetPitch;
       velocity = 0;
-      startLoop();
     });
 
     stage.addEventListener('pointermove', (e) => {
@@ -716,11 +729,21 @@
       const dy = e.clientY - dragStartY;
       dragMoved = Math.max(dragMoved, Math.hypot(dx, dy));
 
-      // Only engage capture once user actually drags (> 6px) so clicks hit cards cleanly!
-      if (!pointerCaptured && dragMoved > 6) {
+      // Lock axis on first real movement: yield immediately to vertical page scrolling!
+      if (!gestureAxis && dragMoved > 8) {
+        if (currentMode !== 'sphere' && Math.abs(dy) > Math.abs(dx) * 1.1) {
+          gestureAxis = 'y';
+          isDragging = false;
+          return;
+        }
+        gestureAxis = 'x';
+      }
+
+      if (gestureAxis === 'x' && !pointerCaptured && Math.abs(dx) > 8) {
         pointerCaptured = true;
         stage.classList.add('is-dragging');
         stage.setPointerCapture?.(activePointerId);
+        startLoop();
       }
       if (!pointerCaptured) return;
 
@@ -743,13 +766,26 @@
 
     const endDrag = (e) => {
       if (!isDragging) return;
-      const wasDrag = pointerCaptured || dragMoved > 8;
+      const wasDrag = pointerCaptured || dragMoved > 10;
+      const wasCancelled = e && e.type === 'pointercancel';
       isDragging = false;
       pointerCaptured = false;
+      gestureAxis = '';
       stage.classList.remove('is-dragging');
       if (activePointerId !== null) {
         try { stage.releasePointerCapture?.(activePointerId); } catch {}
         activePointerId = null;
+      }
+
+      // If browser canceled touch for vertical scroll, settle quietly to nearest card without flying!
+      if (wasCancelled) {
+        dragVelocity = 0;
+        velocity = 0;
+        targetIdx = visibleProjects.length <= 3
+          ? clamp(Math.round(currentPos), 0, visibleProjects.length - 1)
+          : Math.round(currentPos);
+        startLoop();
+        return;
       }
 
       if (!wasDrag && e && typeof e.clientX === 'number') {
@@ -836,8 +872,11 @@
         // Motion spring stagger entrance for Grid cards!
         const motion = M();
         const visibleGridCards = Array.from(grid.querySelectorAll('.project-card:not(.filter-hide)'));
-        visibleGridCards.forEach(c => c.classList.add('visible'));
-        if (motion?.animate && !prefersReduced()) {
+        visibleGridCards.forEach(c => {
+          c.classList.add('visible');
+          c.style.opacity = '1';
+        });
+        if (motion?.animate && !prefersReduced() && window.innerWidth > 768) {
           motion.animate(
             visibleGridCards,
             { opacity: [0, 1], y: [24, 0], scale: [0.96, 1] },
@@ -852,16 +891,7 @@
         section.classList.remove('cf-mode-grid');
         section.classList.add('cf-mode-3d');
         stage.className = 'cf-stage mode-' + mode;
-        // Nudge spring gently so mode switch morphs visibly with Motion!
         velocity = 0;
-        const motion = M();
-        if (motion?.animate && !prefersReduced()) {
-          motion.animate(
-            stage,
-            { opacity: [0.65, 1], scale: [0.97, 1] },
-            { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
-          );
-        }
         renderPositions();
         startLoop();
       }
@@ -889,44 +919,36 @@
       rebuildStage();
 
       if (currentMode !== 'grid') {
-        const motion = M();
-        if (motion?.animate && !prefersReduced()) {
-          motion.animate(
-            track,
-            { opacity: [0.35, 1], scale: [0.95, 1] },
-            { duration: 0.42, ease: [0.16, 1, 0.3, 1] }
-          );
-        }
         renderPositions();
       }
     };
 
-    // ── Resize & Language Listeners ────────────────────────────
+    // ── Resize & Language Listeners (ignore mobile URL-bar height shifts!) ──
+    let lastStageW = stage.clientWidth;
     window.addEventListener('resize', () => {
-      syncModePill(true);
-      renderPositions();
+      const nextW = stage.clientWidth;
+      if (Math.abs(nextW - lastStageW) > 1) {
+        lastStageW = nextW;
+        syncModePill(true);
+        renderPositions();
+      }
     }, { passive: true });
 
     window.addEventListener('langChanged', () => {
       setTimeout(syncLanguage, 80);
     });
 
-    // Use Motion.inView to animate the header bar & showcase cleanly on scroll
-    const motion = M();
-    if (motion?.inView && motion?.animate && !prefersReduced()) {
-      motion.inView(headerBar, () => {
-        motion.animate(headerBar, { opacity: [0, 1], y: [22, 0] }, { duration: 0.65, ease: [0.16, 1, 0.3, 1] });
-      }, { margin: '0px 0px -40px 0px' });
-      motion.inView(showcase, () => {
-        motion.animate(showcase, { opacity: [0, 1], y: [30, 0] }, { duration: 0.78, ease: [0.16, 1, 0.3, 1] });
-      }, { margin: '0px 0px -40px 0px' });
-    }
+    // Keep headerBar & showcase ALWAYS visible (removed repeating motion.inView opacity reset
+    // that made projects flicker/disappear on mobile scroll & URL bar shifts!)
+    headerBar.style.opacity = '1';
+    showcase.style.opacity = '1';
 
     // Wait for fonts/layout then lock initial pill position
     rebuildStage();
     syncLanguage();
     requestAnimationFrame(() => syncModePill(true));
     window.addEventListener('portfolioReady', () => setTimeout(() => {
+      lastStageW = stage.clientWidth;
       syncModePill(true);
       renderPositions();
     }, 150));
