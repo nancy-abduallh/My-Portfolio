@@ -347,6 +347,10 @@ nav.scrolled {
   gap: .9rem;
 }
 
+[dir="rtl"] .nav-controls {
+  gap: 0.55rem;
+}
+
 [dir="rtl"] .hamburger {
   order: 3;
 }
@@ -2584,6 +2588,10 @@ footer {
     flex-direction: row-reverse;
   }
 
+  [dir="rtl"] nav {
+    flex-direction: row;
+  }
+
   nav.scrolled {
     padding: .7rem 2rem;
   }
@@ -2801,8 +2809,10 @@ body::before {
 [lang="ar"] .contact-tagline,
 [lang="ar"] .footer-logo,
 [lang="ar"] .nav-logo {
-  font-family: 'Cairo', 'Tajawal', sans-serif !important;
+  font-family: 'Space Grotesk', 'Inter', sans-serif !important;
   font-weight: 700;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* ── SCROLLBAR & PROGRESS ─────────────────────────────────── */
@@ -2863,6 +2873,8 @@ nav.scrolled {
   display: inline-flex;
   align-items: center;
   gap: 3px;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .nav-logo::after {
   content: '';
@@ -5330,7 +5342,7 @@ footer {
 /* ── RTL ADJUSTMENTS ──────────────────────────────────────── */
 [dir="rtl"] .nav-logo::after {
   margin-left: 0;
-  margin-right: 3px;
+  margin-right: 0;
 }
 [dir="rtl"] .hero-stats,
 [dir="rtl"] .jeton-hero-stats {

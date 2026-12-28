@@ -40,7 +40,7 @@
       accent2: '#ffd166',
       href: '#projects',
       en: { short: 'Next.js & TS', kicker: 'FRONTEND · SSR & SEO', title: 'Next.js 15 & TypeScript', sub: 'App Router · React · Tailwind · 99 Lighthouse', cta: 'Projects' },
-      ar: { short: 'Next.js و TS', kicker: 'الواجهة الأمامية · SSR', title: 'Next.js 15 و TypeScript', sub: 'React · Tailwind · أداء فائق وتجربة سلسة', cta: 'المشاريع' },
+      ar: { short: 'Next.js · TS', kicker: 'الواجهة الأمامية · SSR', title: 'Next.js 15 & TypeScript', sub: 'React · Tailwind · أداء فائق وتجربة سلسة', cta: 'المشاريع' },
     },
     {
       id: 'backend',
@@ -51,7 +51,7 @@
       accent2: '#ff7d54',
       href: '#experience',
       en: { short: 'Laravel & APIs', kicker: 'BACKEND · SCALABLE SYSTEMS', title: 'Laravel, MySQL & Docker', sub: 'RESTful APIs · Auth · MyFatoorah · Caching', cta: 'Experience' },
-      ar: { short: 'Laravel و APIs', kicker: 'الأنظمة الخلفية · قابلة للتوسع', title: 'Laravel و MySQL و Docker', sub: 'REST APIs · بوابات دفع · تحسين الأداء', cta: 'الخبرات' },
+      ar: { short: 'Laravel · APIs', kicker: 'الأنظمة الخلفية · قابلة للتوسع', title: 'Laravel · MySQL · Docker', sub: 'REST APIs · بوابات دفع · تحسين الأداء', cta: 'الخبرات' },
     },
     {
       id: 'ai',
@@ -62,7 +62,7 @@
       accent2: '#ffd166',
       href: '#skills',
       en: { short: 'AI & RAG', kicker: 'APPLIED AI · LLMs & NLP', title: 'Generative AI & RAG', sub: 'Prompt Eng · Fine-Tuning · Computer Vision', cta: 'Skills' },
-      ar: { short: 'الذكاء الاصطناعي', kicker: 'ذكاء اصطناعي تطبيقي · LLMs', title: 'تطبيقات AI و RAG', sub: 'هندسة الأوامر · NLP · الرؤية الحاسوبية', cta: 'المهارات' },
+      ar: { short: 'الذكاء الاصطناعي', kicker: 'ذكاء اصطناعي تطبيقي · LLMs', title: 'تطبيقات الذكاء الاصطناعي وRAG', sub: 'هندسة الأوامر · NLP · الرؤية الحاسوبية', cta: 'المهارات' },
     },
     {
       id: 'motion',
@@ -73,7 +73,7 @@
       accent2: '#ffd166',
       href: '#projects',
       en: { short: '3D & Motion', kicker: 'INTERACTIVE · WEBGL & UX', title: 'Three.js & Motion UI', sub: 'Coverflow 3D · Shaders · Smooth 60fps FX', cta: 'Showcase' },
-      ar: { short: 'ثلاثي الأبعاد', kicker: 'تفاعلية · 3D وحركة', title: 'Three.js و Motion UI', sub: 'تصاميم سينمائية · حركة سلسة 60fps', cta: 'المعرض' },
+      ar: { short: 'ثلاثي الأبعاد', kicker: 'تفاعلية · 3D وحركة', title: 'Three.js & Motion UI', sub: 'تصاميم سينمائية · حركة سلسة 60fps', cta: 'المعرض' },
     },
   ];
 
@@ -165,7 +165,7 @@
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
       btn.dataset.idx = String(idx);
-      btn.innerHTML = `<span class="hs-node-dot"></span><span class="hs-node-num">${p.num}</span><span class="hs-node-lbl"></span>`;
+      btn.innerHTML = `<span class="hs-node-dot"></span><span class="hs-node-num">${p.num}</span><span class="hs-node-lbl" dir="auto"></span>`;
       nodesWrap.appendChild(btn);
       return btn;
     });
@@ -183,7 +183,7 @@
           <span class="hs-readout-icon" id="hsReadIcon"><i class="fas fa-layer-group"></i></span>
           <span class="hs-readout-body">
             <span class="hs-readout-kicker" id="hsReadKicker"></span>
-            <span class="hs-readout-title" id="hsReadTitle"></span>
+            <span class="hs-readout-title" id="hsReadTitle" dir="auto"></span>
             <span class="hs-readout-sub" id="hsReadSub"></span>
           </span>
         </div>

@@ -753,6 +753,29 @@ html, body { overflow-x: clip; }
   [data-theme="dark"] .hamburger span {
     background: #ffffff !important;
   }
+  /* Tidy Arabic mobile navbar spacing & balanced pill alignment */
+  [dir="rtl"] #navbar,
+  [dir="rtl"] #navbar.scrolled {
+    padding: 0.56rem 1.05rem !important;
+    flex-direction: row !important;
+  }
+  [dir="rtl"] #navbar .nav-controls {
+    gap: 0.48rem !important;
+  }
+  [dir="rtl"] #navbar .lang-toggle {
+    padding: 0.42rem 0.78rem !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap;
+  }
+  [dir="rtl"] #navbar .theme-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
   [data-theme="dark"] .mobile-sidebar {
     background:
       radial-gradient(80% 50% at 100% 0%, rgba(247, 59, 32, 0.25), transparent 65%),
