@@ -340,8 +340,12 @@
             <img src="${p.imgSrc}" alt="${p.imgAlt || txt.title}" loading="eager" decoding="async"
                  onerror="this.onerror=null;this.src='https://via.placeholder.com/640x360/1a1a1a/f73b20?text=Project';" />
             ${p.featured ? `<span class="cf-card-star"><i class="fas fa-star"></i><span>${ar ? 'مميز' : 'Featured'}</span></span>` : ''}
-            ${p.href && p.href !== '#' ? `<span class="cf-card-open-hint" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i><span>${ar ? 'فتح الموقع' : 'Open Live'}</span></span>` : ''}
-            ${p.vidSrc ? `<button type="button" class="cf-card-quick-play" aria-label="Watch demo"><i class="fas fa-play"></i><span>${ar ? 'فيديو' : 'Demo'}</span></button>` : ''}
+            ${(p.href && p.href !== '#') || p.vidSrc ? `
+              <div class="cf-card-actions-bar">
+                ${p.href && p.href !== '#' ? `<button type="button" class="cf-card-open-hint" aria-label="${ar ? 'فتح الموقع' : 'Open Live'}" title="${ar ? 'فتح الموقع' : 'Open Live'}"><i class="fas fa-arrow-up-right-from-square"></i><span>${ar ? 'فتح الموقع' : 'Open Live'}</span></button>` : ''}
+                ${p.vidSrc ? `<button type="button" class="cf-card-quick-play" aria-label="${ar ? 'تشغيل الفيديو' : 'Watch Demo'}" title="${ar ? 'تشغيل الفيديو' : 'Watch Demo'}"><i class="fas fa-play"></i><span>${ar ? 'فيديو' : 'Demo'}</span></button>` : ''}
+              </div>
+            ` : ''}
           </div>
           <div class="cf-card-foot">
             <div class="cf-card-title">${txt.title}</div>
@@ -349,6 +353,17 @@
           </div>
           <div class="cf-card-shade"></div>
         `;
+
+        const openLiveBtn = card.querySelector('.cf-card-open-hint');
+        if (openLiveBtn) {
+          openLiveBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (dragMoved > 8) return;
+            const active = getDiscreteIndex();
+            if (i === active) openProjectLive(p);
+            else goToIndex(i);
+          });
+        }
 
         const quickPlay = card.querySelector('.cf-card-quick-play');
         if (quickPlay) {
@@ -791,8 +806,18 @@
       if (!wasDrag && e && typeof e.clientX === 'number') {
         // Direct tap/click on ANY side project card -> bring straight to center!
         const hit = document.elementFromPoint(e.clientX, e.clientY);
+        const openLive = hit?.closest('.cf-card-open-hint');
         const quickPlay = hit?.closest('.cf-card-quick-play');
         const hitCard = hit?.closest('.cf-card');
+        if (openLive && hitCard) {
+          const idx = parseInt(hitCard.dataset.idx, 10);
+          if (!Number.isNaN(idx) && visibleProjects[idx]) {
+            const active = getDiscreteIndex();
+            if (idx === active) openProjectLive(visibleProjects[idx]);
+            else goToIndex(idx);
+          }
+          return;
+        }
         if (quickPlay && hitCard) {
           const idx = parseInt(hitCard.dataset.idx, 10);
           if (!Number.isNaN(idx) && visibleProjects[idx]) {

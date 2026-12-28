@@ -16,11 +16,11 @@ html, body { overflow-x: clip; }
   * { cursor: auto !important; }
   a, button { -webkit-tap-highlight-color: transparent; }
 
-  /* Always show subtle Open Live & Demo pills on active mobile Coverflow card */
-  .cf-card.is-center .cf-card-open-hint,
-  .cf-card.is-center .cf-card-quick-play {
+  /* Always show sleek Open Live & Demo action bar on active mobile card */
+  .cf-card.is-center .cf-card-actions-bar {
     opacity: 1 !important;
     transform: translateY(0) !important;
+    pointer-events: auto !important;
   }
 }
 
