@@ -434,6 +434,7 @@
         if (diff < -n / 2) diff += n;
         targetIdx += diff;
       }
+      updateDock(false, getDiscreteIndex());
       startLoop();
     }
 
@@ -445,14 +446,17 @@
       } else {
         targetIdx = Math.round(targetIdx) + dir;
       }
+      updateDock(false, getDiscreteIndex());
       startLoop();
     }
 
     // ── Update Spotlight Dock beneath stage ────────────────────
-    function updateDock(instant) {
+    function updateDock(instant, explicitIdx) {
       const n = visibleProjects.length;
       if (!n) return;
-      const idx = getDiscreteIndex();
+      const idx = (typeof explicitIdx === 'number' && !Number.isNaN(explicitIdx))
+        ? ((explicitIdx % n) + n) % n
+        : getDiscreteIndex();
       if (!instant && idx === lastActiveDiscrete) return;
       lastActiveDiscrete = idx;
 
@@ -491,6 +495,11 @@
 
         dotNodes.forEach((d, k) => d.classList.toggle('active', k === idx));
         cardNodes.forEach((c, k) => c.classList.toggle('is-center', k === idx));
+        const activeDot = dotNodes[idx];
+        if (activeDot && dotsBar && dotsBar.scrollWidth > dotsBar.clientWidth) {
+          const targetScroll = activeDot.offsetLeft - (dotsBar.clientWidth - activeDot.offsetWidth) / 2;
+          dotsBar.scrollTo({ left: Math.max(0, targetScroll), behavior: instant ? 'auto' : 'smooth' });
+        }
       };
 
       const motion = M();
@@ -502,8 +511,8 @@
       applyContent();
       motion.animate(
         [dockTitle, dockDesc, dockTags],
-        { opacity: [0, 1], y: [10, 0] },
-        { duration: 0.42, ease: [0.16, 1, 0.3, 1], delay: motion.stagger ? motion.stagger(0.04) : 0 }
+        { opacity: [0.35, 1], y: [6, 0] },
+        { duration: 0.28, ease: [0.16, 1, 0.3, 1], delay: motion.stagger ? motion.stagger(0.03) : 0 }
       );
     }
 
@@ -661,9 +670,14 @@
         card.style.pointerEvents = op > 0.15 ? 'auto' : 'none';
         card.classList.toggle('is-center', i === activeIdx);
       });
+
+      // Keep Spotlight Dock & active dot 100% synced live while dragging/swiping!
+      if (isDragging && activeIdx !== lastActiveDiscrete) {
+        updateDock(false, activeIdx);
+      }
     }
 
-    // ── Smooth Spring Physics Loop ─────────────────────────────
+    // ── Smooth Frame-Rate-Independent Spring Physics Loop ─────
     function tick(now) {
       if (currentMode === 'grid') {
         rafId = 0;
@@ -677,31 +691,39 @@
         spherePitch = targetPitch;
         velocity = 0;
         renderPositions();
-        updateDock(false);
+        updateDock(false, getDiscreteIndex());
         rafId = 0;
         return;
       }
 
       if (!isDragging) {
-        // Tuned editorial spring (stiffness ~175, damping ~22)
-        const stiffness = currentMode === 'sphere' ? 110 : 180;
-        const damping = currentMode === 'sphere' ? 18 : 24;
+        // Exponential damping never zeros out velocity on slow mobile frames!
+        const stiffness = currentMode === 'sphere' ? 120 : 185;
+        const damping = currentMode === 'sphere' ? 14 : 18;
         const force = (targetIdx - currentPos) * stiffness;
-        velocity = (velocity + force * dt) * Math.max(0, 1 - damping * dt);
+        velocity = (velocity + force * dt) * Math.exp(-damping * dt);
         currentPos += velocity * dt;
-        spherePitch += (targetPitch - spherePitch) * Math.min(1, dt * 8);
+        spherePitch += (targetPitch - spherePitch) * (1 - Math.exp(-8 * dt));
 
-        if (Math.abs(targetIdx - currentPos) < 0.0015 && Math.abs(velocity) < 0.004 && Math.abs(targetPitch - spherePitch) < 0.002) {
+        // Update dock live the moment visual center crosses onto next card!
+        const visualIdx = visibleProjects.length <= 3
+          ? clamp(Math.round(currentPos), 0, visibleProjects.length - 1)
+          : ((Math.round(currentPos) % visibleProjects.length) + visibleProjects.length) % visibleProjects.length;
+        if (visualIdx !== lastActiveDiscrete) {
+          updateDock(false, visualIdx);
+        }
+
+        if (Math.abs(targetIdx - currentPos) < 0.002 && Math.abs(velocity) < 0.008 && Math.abs(targetPitch - spherePitch) < 0.003) {
           currentPos = targetIdx;
           spherePitch = targetPitch;
           velocity = 0;
           renderPositions();
-          updateDock(false);
+          updateDock(false, getDiscreteIndex());
           rafId = 0;
           return;
         }
       } else {
-        spherePitch += (targetPitch - spherePitch) * Math.min(1, dt * 14);
+        spherePitch += (targetPitch - spherePitch) * (1 - Math.exp(-14 * dt));
       }
 
       renderPositions();
@@ -799,6 +821,7 @@
         targetIdx = visibleProjects.length <= 3
           ? clamp(Math.round(currentPos), 0, visibleProjects.length - 1)
           : Math.round(currentPos);
+        updateDock(false, getDiscreteIndex());
         startLoop();
         return;
       }
@@ -849,6 +872,7 @@
         targetIdx = Math.round(projected);
       }
       velocity = -dragVelocity * 2.5;
+      updateDock(false, getDiscreteIndex());
       startLoop();
     };
     stage.addEventListener('pointerup', endDrag);

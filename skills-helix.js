@@ -214,13 +214,25 @@
       return ((Math.round(targetIdx) % n) + n) % n;
     }
 
-    function updateReadout() {
-      const idx = getActiveIdx();
+    let lastActiveSkill = -1;
+
+    function updateReadout(explicitIdx) {
+      const n = skills.length;
+      const idx = (typeof explicitIdx === 'number' && !Number.isNaN(explicitIdx))
+        ? ((explicitIdx % n) + n) % n
+        : getActiveIdx();
+      if (idx === lastActiveSkill && readout.textContent) return;
+      lastActiveSkill = idx;
       const s = skills[idx];
       const title = s.titleEl ? s.titleEl.textContent.trim() : '';
       const hint = isAr() ? 'اسحب أو اضغط على البطاقات' : 'Drag or click cards';
-      readout.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(skills.length).padStart(2, '0')} · ${title} · ${hint}`;
+      readout.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')} · ${title} · ${hint}`;
       dots.forEach((d, k) => d.classList.toggle('active', k === idx));
+      const activeDot = dots[idx];
+      if (activeDot && dotsWrap && dotsWrap.scrollWidth > dotsWrap.clientWidth) {
+        const targetScroll = activeDot.offsetLeft - (dotsWrap.clientWidth - activeDot.offsetWidth) / 2;
+        dotsWrap.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+      }
     }
 
     function render() {
@@ -282,6 +294,11 @@
         plate.style.pointerEvents = op > 0.18 ? 'auto' : 'none';
         plate.classList.toggle('is-center', i === activeIdx);
       });
+
+      // Keep readout & active dot synced live while dragging/swiping!
+      if (isDragging && activeIdx !== lastActiveSkill) {
+        updateReadout(activeIdx);
+      }
     }
 
     function tick(now) {
@@ -293,20 +310,27 @@
         currentPos = targetIdx;
         velocity = 0;
         render();
-        updateReadout();
+        updateReadout(getActiveIdx());
         rafId = 0;
         return;
       }
 
       if (!isDragging) {
-        const force = (targetIdx - currentPos) * 165;
-        velocity = (velocity + force * dt) * Math.max(0, 1 - 22 * dt);
+        // Exponential damping never stalls on slow mobile frames!
+        const force = (targetIdx - currentPos) * 180;
+        velocity = (velocity + force * dt) * Math.exp(-17 * dt);
         currentPos += velocity * dt;
-        if (Math.abs(targetIdx - currentPos) < 0.002 && Math.abs(velocity) < 0.005) {
+
+        const visualIdx = ((Math.round(currentPos) % skills.length) + skills.length) % skills.length;
+        if (visualIdx !== lastActiveSkill) {
+          updateReadout(visualIdx);
+        }
+
+        if (Math.abs(targetIdx - currentPos) < 0.002 && Math.abs(velocity) < 0.008) {
           currentPos = targetIdx;
           velocity = 0;
           render();
-          updateReadout();
+          updateReadout(getActiveIdx());
           rafId = 0;
           return;
         }
@@ -329,39 +353,57 @@
       if (diff > n / 2) diff -= n;
       if (diff < -n / 2) diff += n;
       targetIdx += diff;
+      updateReadout(getActiveIdx());
       startLoop();
     }
 
     function step(dir) {
       targetIdx = Math.round(targetIdx) + dir;
+      updateReadout(getActiveIdx());
       startLoop();
     }
 
-    // Drag-safe click-to-center pointer handlers
+    // Drag-safe & direction-locked pointer handlers (yield cleanly to vertical scroll!)
+    let dragStartY = 0;
+    let gestureAxis = '';
+
     stage.addEventListener('pointerdown', (e) => {
       if (currentMode === 'grid') return;
       if (e.target.closest('button, a')) return;
       isDragging = true;
       pointerCaptured = false;
+      gestureAxis = '';
       activePointerId = e.pointerId;
       dragMoved = 0;
       dragStartX = e.clientX;
+      dragStartY = e.clientY;
       lastMoveX = e.clientX;
       lastMoveTime = performance.now();
       dragVelocity = 0;
       dragStartPos = currentPos;
       velocity = 0;
-      startLoop();
     });
 
     stage.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       const dx = e.clientX - dragStartX;
-      dragMoved = Math.max(dragMoved, Math.abs(dx));
-      if (!pointerCaptured && dragMoved > 6) {
+      const dy = e.clientY - dragStartY;
+      dragMoved = Math.max(dragMoved, Math.hypot(dx, dy));
+
+      if (!gestureAxis && dragMoved > 8) {
+        if (Math.abs(dy) > Math.abs(dx) * 1.1) {
+          gestureAxis = 'y';
+          isDragging = false;
+          return;
+        }
+        gestureAxis = 'x';
+      }
+
+      if (gestureAxis === 'x' && !pointerCaptured && Math.abs(dx) > 8) {
         pointerCaptured = true;
         stage.classList.add('is-dragging');
         stage.setPointerCapture?.(activePointerId);
+        startLoop();
       }
       if (!pointerCaptured) return;
       const now = performance.now();
@@ -375,13 +417,23 @@
 
     const endDrag = (e) => {
       if (!isDragging) return;
-      const wasDrag = pointerCaptured || dragMoved > 8;
+      const wasDrag = pointerCaptured || dragMoved > 10;
+      const wasCancelled = e && e.type === 'pointercancel';
       isDragging = false;
       pointerCaptured = false;
+      gestureAxis = '';
       stage.classList.remove('is-dragging');
       if (activePointerId !== null) {
         try { stage.releasePointerCapture?.(activePointerId); } catch {}
         activePointerId = null;
+      }
+      if (wasCancelled) {
+        dragVelocity = 0;
+        velocity = 0;
+        targetIdx = Math.round(currentPos);
+        updateReadout(getActiveIdx());
+        startLoop();
+        return;
       }
       if (!wasDrag && e && typeof e.clientX === 'number') {
         const hitPlate = document.elementFromPoint(e.clientX, e.clientY)?.closest('.sk-plate');
@@ -394,6 +446,7 @@
       const proj = currentPos + clamp(-dragVelocity * 1.9, -2, 2);
       targetIdx = Math.round(proj);
       velocity = -dragVelocity * 2.2;
+      updateReadout(getActiveIdx());
       startLoop();
     };
     stage.addEventListener('pointerup', endDrag);
@@ -474,7 +527,8 @@
         p.querySelector('.sk-plate-count').textContent = `${String(s.tags.length).padStart(2, '0')} ${ar ? 'مهارة' : 'SKILLS'}`;
       });
       syncModePill(true);
-      updateReadout();
+      lastActiveSkill = -1;
+      updateReadout(getActiveIdx());
     }
 
     window.addEventListener('resize', () => { syncModePill(true); render(); }, { passive: true });
